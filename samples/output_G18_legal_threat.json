@@ -1,0 +1,313 @@
+{
+  "ticket_id": "TKT-A923AF0F",
+  "created_at": "2026-12-09T22:01:01.382Z",
+  "review": {
+    "status": "Pending human review",
+    "note": "Draft only. The system never sends messages, refunds, cancels or edits orders. A human must review, edit if needed, and act in the helpdesk.",
+    "system_actions_taken": []
+  },
+  "input": {
+    "message": "This is a scam. I still haven't got my refund for FC-1006 and I'm filing a chargeback with my bank and taking you to consumer court.",
+    "order_number": null,
+    "prior_contacts": 0,
+    "order_ids_detected": [
+      "FC-1006"
+    ]
+  },
+  "intent": {
+    "intent": "refund_status",
+    "confidence": 0.97,
+    "scores": {
+      "product_issue": 0,
+      "delivery_issue": 0,
+      "cancel_order": 0,
+      "exchange_request": 0,
+      "return_request": 0,
+      "refund_status": 3,
+      "payment_cod": 0,
+      "order_status": 0,
+      "policy_question": 0
+    },
+    "secondary": null,
+    "method": "rules",
+    "label": "Refund status or refund request"
+  },
+  "risk_flags": [
+    {
+      "code": "LEGAL_CHARGEBACK",
+      "label": "Chargeback or legal threat",
+      "evidence": "\"chargeback\""
+    },
+    {
+      "code": "ABUSIVE",
+      "label": "Abusive language",
+      "evidence": "\"scam\""
+    }
+  ],
+  "warnings": [],
+  "decision": {
+    "action": "escalate",
+    "reason": "Escalation trigger: Chargeback or legal threat (\"chargeback\"); Abusive language (\"scam\").",
+    "reason_codes": [
+      "LEGAL_CHARGEBACK",
+      "ABUSIVE"
+    ],
+    "queue": "Escalations — Legal & Payments",
+    "scenario": "esc_legal_chargeback"
+  },
+  "order_lookup": {
+    "status": "found",
+    "order_id": "FC-1006",
+    "error": null,
+    "message": null,
+    "record": {
+      "order_id": "FC-1006",
+      "scenario": "Prepaid, returned and refunded",
+      "customer_first_name": "Ishita",
+      "shipping_city": "Hyderabad",
+      "placed_at": "2026-11-18",
+      "payment_method": "prepaid",
+      "payment_status": "refunded",
+      "order_total_inr": 2299,
+      "items": [
+        {
+          "sku": "FC-OVS-UTL-KHK-M",
+          "name": "Utility Overshirt – Khaki",
+          "size": "M",
+          "qty": 1,
+          "price_inr": 2299,
+          "category": "tops",
+          "final_sale": false
+        }
+      ],
+      "charges": {
+        "shipping_fee_inr": 0,
+        "cod_fee_inr": 0
+      },
+      "fulfillment": {
+        "status": "delivered",
+        "courier": "ShipFast Express",
+        "awb": "SFX7700104417",
+        "shipped_at": "2026-11-19",
+        "courier_edd": "2026-11-23",
+        "delivered_at": "2026-11-23",
+        "delivery_attempts": [
+          {
+            "attempt": 1,
+            "date": "2026-11-23",
+            "result": "delivered",
+            "reason": null
+          }
+        ]
+      },
+      "rto": null,
+      "return": {
+        "requested_at": "2026-11-25",
+        "reason": "Size too large",
+        "picked_up_at": "2026-11-27",
+        "qc_status": "passed",
+        "qc_at": "2026-12-02"
+      },
+      "refund": {
+        "status": "initiated",
+        "amount_inr": 2299,
+        "method": "Original payment method (UPI)",
+        "initiated_at": "2026-12-03",
+        "reference": "RF-88213",
+        "completed_at": null
+      },
+      "cancellation": null
+    }
+  },
+  "verified_facts": [
+    {
+      "fact": "Placed 18 Nov 2026 · Prepaid · total ₹2,299",
+      "source": "Order FC-1006"
+    },
+    {
+      "fact": "Items: Utility Overshirt – Khaki (M) ₹2,299",
+      "source": "Order FC-1006"
+    },
+    {
+      "fact": "Fulfilment status: delivered · ShipFast Express, AWB SFX7700104417",
+      "source": "Order FC-1006"
+    },
+    {
+      "fact": "Shipped 19 Nov 2026",
+      "source": "Order FC-1006"
+    },
+    {
+      "fact": "Delivered 23 Nov 2026",
+      "source": "Order FC-1006"
+    },
+    {
+      "fact": "17 day(s) since delivery as of 10 Dec 2026",
+      "source": "Computed from order data"
+    },
+    {
+      "fact": "Return requested 25 Nov 2026, picked up 27 Nov 2026, QC passed on 2 Dec 2026",
+      "source": "Order FC-1006"
+    },
+    {
+      "fact": "Refund initiated: ₹2,299 to Original payment method (UPI), initiated 3 Dec 2026, ref RF-88213",
+      "source": "Order FC-1006"
+    }
+  ],
+  "assumptions": [
+    "Policy and order windows evaluated as of 2026-12-10."
+  ],
+  "missing_info": [],
+  "policy": {
+    "evidence": [
+      {
+        "id": "RET-07",
+        "title": "Refunds for COD orders",
+        "page": "Returns, Exchanges & Refunds Policy",
+        "url": "data/policy/pages/returns.md#RET-07",
+        "retrieved_at": "2026-12-10",
+        "excerpt": "For COD orders, refunds are paid by bank transfer (NEFT) or UPI to an account you add through the secure refund link we send by SMS. We will never ask for your card number, OTP or password.",
+        "score": 0.141
+      },
+      {
+        "id": "RET-06",
+        "title": "Refund timeline for prepaid orders",
+        "page": "Returns, Exchanges & Refunds Policy",
+        "url": "data/policy/pages/returns.md#RET-06",
+        "retrieved_at": "2026-12-10",
+        "excerpt": "After the returned item passes our quality check, the refund is issued to the original payment method. It takes 5-7 business days for the refund to reflect in your account.",
+        "score": 0.092
+      },
+      {
+        "id": "RET-09",
+        "title": "Sale items",
+        "page": "Returns, Exchanges & Refunds Policy",
+        "url": "data/policy/pages/returns.md#RET-09",
+        "retrieved_at": "2026-12-10",
+        "excerpt": "Items bought during a sale can be exchanged for a different size but cannot be returned for a refund.",
+        "score": 0.038
+      },
+      {
+        "id": "FAQ-03",
+        "title": "Are sale items returnable?",
+        "page": "Help Centre FAQ",
+        "url": "data/policy/pages/faq.md#FAQ-03",
+        "retrieved_at": "2026-12-10",
+        "excerpt": "Yes. Sale items can be returned for a full refund within 7 days of delivery, just like any other item.",
+        "score": 0.035
+      }
+    ],
+    "cited": [],
+    "silent": false,
+    "conflicts": []
+  },
+  "draft": {
+    "text": "Hi Ishita,\n\nI'm sorry this has been so frustrating, and I understand you want this resolved quickly. I can confirm we have your order FC-1006 on record [Order FC-1006]. I've passed your message to a senior member of our team, who will review it and reply to you personally. You don't need to send anything else for now.\n\nWarm regards,\nTeam FitCheck",
+    "customer_text": "Hi Ishita,\n\nI'm sorry this has been so frustrating, and I understand you want this resolved quickly. I can confirm we have your order FC-1006 on record. I've passed your message to a senior member of our team, who will review it and reply to you personally. You don't need to send anything else for now.\n\nWarm regards,\nTeam FitCheck",
+    "source": "template",
+    "notes": []
+  },
+  "validation": {
+    "status": "passed",
+    "checks": [
+      {
+        "id": "citations",
+        "label": "Citations point to retrieved evidence",
+        "result": "pass",
+        "detail": "0 policy passage(s) cited"
+      },
+      {
+        "id": "policy_claims",
+        "label": "Policy claims match policy text",
+        "result": "pass",
+        "detail": "All durations found in retrieved policy"
+      },
+      {
+        "id": "order_claims",
+        "label": "Order facts match order record",
+        "result": "pass",
+        "detail": "All amounts, dates and references match"
+      },
+      {
+        "id": "no_overpromise",
+        "label": "No promises beyond policy and order data",
+        "result": "pass",
+        "detail": "None found"
+      },
+      {
+        "id": "no_sensitive_request",
+        "label": "Never asks for card number, OTP or password",
+        "result": "pass",
+        "detail": "None found"
+      },
+      {
+        "id": "uncited_policy",
+        "label": "Policy-like statements carry a policy citation",
+        "result": "pass",
+        "detail": "All policy-like sentences cited"
+      },
+      {
+        "id": "decision_consistency",
+        "label": "Draft matches the decision",
+        "result": "pass",
+        "detail": "Draft fits decision \"escalate\""
+      },
+      {
+        "id": "length",
+        "label": "Concise (≤ 170 words)",
+        "result": "pass",
+        "detail": "61 words"
+      }
+    ],
+    "claims": [],
+    "unsupported_claims": [],
+    "fabricated_policy": [],
+    "overpromises": [],
+    "sensitive_requests": [],
+    "cited_passages": [],
+    "word_count": 61
+  },
+  "meta": {
+    "agent_version": "1.0.0",
+    "prompt_version": "p1",
+    "mode": "rules (offline, deterministic)",
+    "retrieval": "hybrid",
+    "as_of": "2026-12-10",
+    "latency_ms": 72,
+    "llm_calls": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "cost_usd": 0,
+    "trace": [
+      {
+        "step": "1. Accept message",
+        "ms": 1
+      },
+      {
+        "step": "2. Classify intent",
+        "ms": 12
+      },
+      {
+        "step": "3. Retrieve policy",
+        "ms": 10
+      },
+      {
+        "step": "4. Look up order",
+        "ms": 1
+      },
+      {
+        "step": "5. Decide",
+        "ms": 1
+      },
+      {
+        "step": "6. Draft reply",
+        "ms": 0
+      },
+      {
+        "step": "7. Validate",
+        "ms": 12
+      }
+    ]
+  }
+}

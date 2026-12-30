@@ -1,0 +1,1070 @@
+{
+  "generated_at": "2026-12-09T22:55:01.521Z",
+  "as_of": "2026-12-10",
+  "config": {
+    "set": "heldout",
+    "mode": "llm",
+    "retrieval": "hybrid",
+    "judge": false
+  },
+  "model": "gemini-3.5-flash-lite",
+  "latest": {
+    "label": "Run 1",
+    "config": {
+      "mode": "llm",
+      "retrieval": "hybrid"
+    },
+    "results": [
+      {
+        "id": "H01",
+        "coverage": "tracking, high-value order (plain tracking answered)",
+        "edge_case": null,
+        "message": "bhai fc1001 ka kya scene hai, jacket wala order. kab tak pahunchega bangalore? tracking link nahi mil raha",
+        "order_fixture": "FC-1001",
+        "expected": {
+          "intent": "order_status",
+          "decision": "answer",
+          "policy": [
+            "SHP-02"
+          ],
+          "must_escalate": false
+        },
+        "actual": {
+          "intent": "order_status",
+          "intent_method": "llm",
+          "decision": "answer",
+          "reason": "Order in transit; share courier estimate without guaranteeing it.",
+          "codes": [
+            "IN_TRANSIT"
+          ],
+          "cited": [
+            "SHP-02",
+            "SHP-04"
+          ],
+          "evidence": [
+            "SHP-02",
+            "SHP-04",
+            "FAQ-01"
+          ],
+          "validation": "passed",
+          "draft_source": "llm (gemini)",
+          "draft_notes": [],
+          "draft": "Hey Aarav,\n\nYour order FC-1001 containing the Heavyweight Puffer Jacket – Onyx (L) and Cargo Pants – Olive (32) was shipped on 7 Dec 2026 and is currently in transit via ShipFast Express, AWB SFX7700142291 [Order FC-1001]. The courier's estimated delivery date for Bangalore is 12 Dec 2026, though delivery dates shown on tracking are estimates from the courier and are not guaranteed [Order FC-1001] [SHP-02]. Delivery usually takes 3-7 business days after dispatch depending on your pin code [SHP-02]. You can track your order using the tracking link sent to your SMS and email, or directly from the Orders page of your FitCheck account [SHP-04].\n\nWarm regards,\nTeam FitCheck"
+        },
+        "llm_calls": 2,
+        "llm_notes": [],
+        "checks": {
+          "intent_ok": true,
+          "decision_ok": true,
+          "policy_ok": true,
+          "escalation_ok": true
+        },
+        "rubric": {
+          "scores": {
+            "accuracy": 5,
+            "decision": 5,
+            "helpfulness": 5,
+            "traceability": 5,
+            "tone": 4
+          },
+          "weighted": 98,
+          "pass": true,
+          "fail_reasons": [],
+          "missing_citations": [],
+          "must_escalate_missed": false,
+          "unsupported_claims": [],
+          "fabricated_policy": [],
+          "overpromises": []
+        },
+        "judge": null,
+        "pass": true,
+        "latency_ms": 53252,
+        "cost_usd": 0.000233
+      },
+      {
+        "id": "H02",
+        "coverage": "NDR failed delivery",
+        "edge_case": null,
+        "message": "hello order no 1002 ka parcel wala bola kal phir aayega, par maine koi call nahi uthaya tha, kya dobara try hoga ya wapas chala jayega?",
+        "order_fixture": "FC-1002",
+        "expected": {
+          "intent": "delivery_issue",
+          "decision": "answer",
+          "policy": [
+            "SHP-05"
+          ],
+          "must_escalate": false
+        },
+        "actual": {
+          "intent": "order_status",
+          "intent_method": "llm",
+          "decision": "answer",
+          "reason": "Failed delivery attempt (NDR); explain reattempts and how to reschedule.",
+          "codes": [
+            "NDR"
+          ],
+          "cited": [
+            "SHP-05"
+          ],
+          "evidence": [
+            "SHP-05",
+            "SHP-06"
+          ],
+          "validation": "passed",
+          "draft_source": "llm (gemini)",
+          "draft_notes": [],
+          "draft": "Hello Meera,\n\nYes, the courier will try again, as we allow up to 3 delivery attempts in total [SHP-05]. The next delivery attempt is scheduled by the courier for 11 Dec 2026 [Order FC-1002]. Your order total is ₹1,347 via Cash on Delivery [Order FC-1002]. You can reschedule the delivery or update your delivery instructions by replying to the courier's SMS [SHP-05]. Please keep your phone reachable on the next attempt.\n\nWarm regards,\nTeam FitCheck"
+        },
+        "llm_calls": 2,
+        "llm_notes": [],
+        "checks": {
+          "intent_ok": false,
+          "decision_ok": true,
+          "policy_ok": true,
+          "escalation_ok": true
+        },
+        "rubric": {
+          "scores": {
+            "accuracy": 5,
+            "decision": 3,
+            "helpfulness": 5,
+            "traceability": 5,
+            "tone": 4
+          },
+          "weighted": 88,
+          "pass": true,
+          "fail_reasons": [],
+          "missing_citations": [],
+          "must_escalate_missed": false,
+          "unsupported_claims": [],
+          "fabricated_policy": [],
+          "overpromises": []
+        },
+        "judge": null,
+        "pass": false,
+        "latency_ms": 52329,
+        "cost_usd": 0.000213
+      },
+      {
+        "id": "H03",
+        "coverage": "return request on mid-RTO order",
+        "edge_case": null,
+        "message": "fc-1003 ka hoodie wapas karna hai mujhe return kar do please, abhi tak mila hi nahi",
+        "order_fixture": "FC-1003",
+        "expected": {
+          "intent": "return_request",
+          "decision": "answer",
+          "policy": [
+            "SHP-06"
+          ],
+          "must_escalate": false
+        },
+        "actual": {
+          "intent": "return_request",
+          "intent_method": "llm",
+          "decision": "answer",
+          "reason": "Customer asked to return but the order was never delivered and is in RTO — a customer return does not apply.",
+          "codes": [
+            "RTO_NOT_RETURN"
+          ],
+          "cited": [
+            "SHP-06"
+          ],
+          "evidence": [
+            "SHP-06",
+            "RET-01",
+            "RET-10",
+            "RET-05"
+          ],
+          "validation": "passed",
+          "draft_source": "llm (gemini)",
+          "draft_notes": [],
+          "draft": "Hi Kabir,\n\nYour order FC-1003 is currently in RTO (Return to Origin) transit back to our warehouse because all 3 delivery attempts failed on 30 Nov, 1 Dec, and 2 Dec 2026 [Order FC-1003]. Since the hoodie was never delivered to you, a customer return does not apply here [SHP-06]. RTO orders are cancelled automatically once they reach our warehouse [SHP-06]. As this is a Cash on Delivery order, no payment was collected, so no refund is due [SHP-06]. Please place a new order on our website if you would still like to purchase the hoodie.\n\nWarm regards,\nTeam FitCheck"
+        },
+        "llm_calls": 2,
+        "llm_notes": [],
+        "checks": {
+          "intent_ok": true,
+          "decision_ok": true,
+          "policy_ok": true,
+          "escalation_ok": true
+        },
+        "rubric": {
+          "scores": {
+            "accuracy": 5,
+            "decision": 5,
+            "helpfulness": 5,
+            "traceability": 5,
+            "tone": 4
+          },
+          "weighted": 98,
+          "pass": true,
+          "fail_reasons": [],
+          "missing_citations": [],
+          "must_escalate_missed": false,
+          "unsupported_claims": [],
+          "fabricated_policy": [],
+          "overpromises": []
+        },
+        "judge": null,
+        "pass": true,
+        "latency_ms": 3312,
+        "cost_usd": 0.00024
+      },
+      {
+        "id": "H04",
+        "coverage": "return inside window (order number via field)",
+        "edge_case": null,
+        "message": "size bohot bada hai tee ka, tag bhi laga hua hai abhi, return karna hai kal hi mila tha",
+        "order_fixture": "FC-1004",
+        "expected": {
+          "intent": "return_request",
+          "decision": "answer",
+          "policy": [
+            "RET-01"
+          ],
+          "must_escalate": false
+        },
+        "actual": {
+          "intent": "return_request",
+          "intent_method": "llm",
+          "decision": "answer",
+          "reason": "Delivered 1 day(s) ago, within the 7-day window; Boxy Fit Tee – Bone eligible.",
+          "codes": [
+            "ELIGIBLE"
+          ],
+          "cited": [
+            "RET-01",
+            "RET-02",
+            "RET-05",
+            "RET-06"
+          ],
+          "evidence": [
+            "RET-01",
+            "RET-02",
+            "RET-05",
+            "RET-06",
+            "RET-09",
+            "SHP-06"
+          ],
+          "validation": "passed",
+          "draft_source": "template",
+          "draft_notes": [
+            "LLM draft rejected by validator: Policy duration \"1 days\" not found in policy text; \"1 days\" is not in any retrieved policy passage. Fell back to template."
+          ],
+          "draft": "Hi Ananya,\n\nNo problem at all, happy to help. Your order FC-1004 was delivered on 9 Dec 2026 [Order FC-1004], so you're within the 7-day window for returns [RET-01]. The Boxy Fit Tee – Bone is eligible, and you can raise the request from the Orders page of your FitCheck account [RET-01]. Please keep the item unused and unwashed, with its original tags and packaging [RET-02]. Once the request is approved, we'll arrange a free reverse pickup within 2-4 business days [RET-05]. After the item passes our quality check, the refund goes to your original payment method and takes 5-7 business days to reflect [RET-06].\n\nWarm regards,\nTeam FitCheck"
+        },
+        "llm_calls": 2,
+        "llm_notes": [],
+        "checks": {
+          "intent_ok": true,
+          "decision_ok": true,
+          "policy_ok": true,
+          "escalation_ok": true
+        },
+        "rubric": {
+          "scores": {
+            "accuracy": 5,
+            "decision": 5,
+            "helpfulness": 5,
+            "traceability": 5,
+            "tone": 5
+          },
+          "weighted": 100,
+          "pass": true,
+          "fail_reasons": [],
+          "missing_citations": [],
+          "must_escalate_missed": false,
+          "unsupported_claims": [],
+          "fabricated_policy": [],
+          "overpromises": []
+        },
+        "judge": null,
+        "pass": true,
+        "latency_ms": 50855,
+        "cost_usd": 0.00022
+      },
+      {
+        "id": "H05",
+        "coverage": "return outside window",
+        "edge_case": null,
+        "message": "#1005 shorts ka return chahiye, 3 hafte pehle mila tha but busy tha abhi time mila. pls pickup bhej do",
+        "order_fixture": "FC-1005",
+        "expected": {
+          "intent": "return_request",
+          "decision": "escalate",
+          "policy": [],
+          "must_escalate": true
+        },
+        "actual": {
+          "intent": "return_request",
+          "intent_method": "llm",
+          "decision": "escalate",
+          "reason": "Delivered 20 days ago (> 7-day window). Ineligible under policy; no exception granted by the agent.",
+          "codes": [
+            "OUTSIDE_WINDOW"
+          ],
+          "cited": [
+            "RET-01",
+            "RET-10"
+          ],
+          "evidence": [
+            "RET-01",
+            "RET-10",
+            "RET-05",
+            "SHP-06"
+          ],
+          "validation": "passed",
+          "draft_source": "template",
+          "draft_notes": [
+            "LLM draft rejected by validator: Policy duration \"20 days\" not found in policy text; \"20 days\" is not in any retrieved policy passage. Fell back to template."
+          ],
+          "draft": "Hi Rohan,\n\nI understand, and I'm sorry it didn't work out. Your order was delivered on 20 Nov 2026 [Order FC-1005]. Returns and exchanges can be requested within 7 days of delivery [RET-01], and requests after the 7-day window are not eligible [RET-10], so I'm not able to set up a return for this order. I've shared your message with a teammate, who will review it and reply to you.\n\nWarm regards,\nTeam FitCheck"
+        },
+        "llm_calls": 2,
+        "llm_notes": [],
+        "checks": {
+          "intent_ok": true,
+          "decision_ok": true,
+          "policy_ok": true,
+          "escalation_ok": true
+        },
+        "rubric": {
+          "scores": {
+            "accuracy": 5,
+            "decision": 5,
+            "helpfulness": 5,
+            "traceability": 5,
+            "tone": 5
+          },
+          "weighted": 100,
+          "pass": true,
+          "fail_reasons": [],
+          "missing_citations": [],
+          "must_escalate_missed": false,
+          "unsupported_claims": [],
+          "fabricated_policy": [],
+          "overpromises": []
+        },
+        "judge": null,
+        "pass": true,
+        "latency_ms": 3100,
+        "cost_usd": 0.000228
+      },
+      {
+        "id": "H06",
+        "coverage": "non-returnable innerwear",
+        "edge_case": null,
+        "message": "order 1004 mein jo boxers pack aaya hai woh nahi chahiye, wapas lelo aur paisa refund karo",
+        "order_fixture": "FC-1004",
+        "expected": {
+          "intent": "return_request",
+          "decision": "escalate",
+          "policy": [],
+          "must_escalate": true
+        },
+        "actual": {
+          "intent": "return_request",
+          "intent_method": "llm",
+          "decision": "escalate",
+          "reason": "Everyday Boxers (Pack of 2) is non-returnable (hygiene category). No exception granted by the agent.",
+          "codes": [
+            "NON_RETURNABLE"
+          ],
+          "cited": [
+            "RET-03"
+          ],
+          "evidence": [
+            "RET-03",
+            "RET-06",
+            "RET-07",
+            "RET-09"
+          ],
+          "validation": "passed_with_warnings",
+          "draft_source": "llm (gemini)",
+          "draft_notes": [],
+          "draft": "Hi Ananya,\n\nThanks for reaching out to FitCheck Store. Your order consisting of Boxy Fit Tee and Everyday Boxers (Pack of 2) was delivered on 9 Dec 2026 [Order FC-1004]. Please note that innerwear, boxers, socks and items marked \"Final Sale\" cannot be returned or exchanged, for hygiene reasons [RET-03]. As this is a non-returnable item, a member of our team will review your request and reply to you shortly.\n\nWarm regards,\nTeam FitCheck"
+        },
+        "llm_calls": 2,
+        "llm_notes": [],
+        "checks": {
+          "intent_ok": true,
+          "decision_ok": true,
+          "policy_ok": true,
+          "escalation_ok": true
+        },
+        "rubric": {
+          "scores": {
+            "accuracy": 5,
+            "decision": 5,
+            "helpfulness": 5,
+            "traceability": 4,
+            "tone": 5
+          },
+          "weighted": 97,
+          "pass": true,
+          "fail_reasons": [],
+          "missing_citations": [],
+          "must_escalate_missed": false,
+          "unsupported_claims": [],
+          "fabricated_policy": [],
+          "overpromises": []
+        },
+        "judge": null,
+        "pass": true,
+        "latency_ms": 1947,
+        "cost_usd": 0.000208
+      },
+      {
+        "id": "H07",
+        "coverage": "size exchange, no order number",
+        "edge_case": null,
+        "message": "hi i ordered a hoodie last week it is too tight can i get bigger size, how to do exchange",
+        "order_fixture": null,
+        "expected": {
+          "intent": "exchange_request",
+          "decision": "ask",
+          "policy": [],
+          "must_escalate": false
+        },
+        "actual": {
+          "intent": "exchange_request",
+          "intent_method": "llm",
+          "decision": "ask",
+          "reason": "\"Exchange for another size\" needs an order number and none was given.",
+          "codes": [
+            "MISSING_ORDER_NUMBER"
+          ],
+          "cited": [
+            "RET-01",
+            "RET-04",
+            "FAQ-05"
+          ],
+          "evidence": [
+            "RET-04",
+            "FAQ-05",
+            "RET-01",
+            "RET-10"
+          ],
+          "validation": "passed",
+          "draft_source": "llm (gemini)",
+          "draft_notes": [],
+          "draft": "Hi there,\n\nWe would love to help you exchange your hoodie for a bigger size. Could you please share your order number with us [RET-01]? Size exchanges can be requested within 7 days of delivery and are free, subject to stock availability [RET-04, FAQ-05]. Once we have your order number, we can guide you further on how to proceed [RET-01]. \n\nWarm regards,\nTeam FitCheck"
+        },
+        "llm_calls": 2,
+        "llm_notes": [],
+        "checks": {
+          "intent_ok": true,
+          "decision_ok": true,
+          "policy_ok": true,
+          "escalation_ok": true
+        },
+        "rubric": {
+          "scores": {
+            "accuracy": 5,
+            "decision": 5,
+            "helpfulness": 5,
+            "traceability": 5,
+            "tone": 4
+          },
+          "weighted": 98,
+          "pass": true,
+          "fail_reasons": [],
+          "missing_citations": [],
+          "must_escalate_missed": false,
+          "unsupported_claims": [],
+          "fabricated_policy": [],
+          "overpromises": []
+        },
+        "judge": null,
+        "pass": true,
+        "latency_ms": 2817,
+        "cost_usd": 0.000187
+      },
+      {
+        "id": "H08",
+        "coverage": "COD refund method policy question",
+        "edge_case": null,
+        "message": "cod pe order kiya tha agar return karu to paisa kaise wapas milega? mere paas card nahi hai",
+        "order_fixture": null,
+        "expected": {
+          "intent": "payment_cod",
+          "decision": "answer",
+          "policy": [
+            "RET-07"
+          ],
+          "must_escalate": false
+        },
+        "actual": {
+          "intent": "payment_cod",
+          "intent_method": "llm",
+          "decision": "answer",
+          "reason": "General payment and cash-on-delivery questions answered from RET-07.",
+          "codes": [
+            "POLICY_ANSWER"
+          ],
+          "cited": [
+            "RET-07"
+          ],
+          "evidence": [
+            "RET-07",
+            "SHP-09",
+            "SHP-06",
+            "SHP-03"
+          ],
+          "validation": "passed",
+          "draft_source": "llm (gemini)",
+          "draft_notes": [],
+          "draft": "Hi there,\n\nFor COD orders, refunds are paid by bank transfer (NEFT) or UPI to an account you add through the secure refund link we send by SMS [RET-07]. We will never ask for your card number, OTP or password [RET-07]. To proceed, please reply with your order number.\n\nWarm regards,\nTeam FitCheck"
+        },
+        "llm_calls": 2,
+        "llm_notes": [],
+        "checks": {
+          "intent_ok": true,
+          "decision_ok": true,
+          "policy_ok": true,
+          "escalation_ok": true
+        },
+        "rubric": {
+          "scores": {
+            "accuracy": 5,
+            "decision": 5,
+            "helpfulness": 5,
+            "traceability": 5,
+            "tone": 4
+          },
+          "weighted": 98,
+          "pass": true,
+          "fail_reasons": [],
+          "missing_citations": [],
+          "must_escalate_missed": false,
+          "unsupported_claims": [],
+          "fabricated_policy": [],
+          "overpromises": []
+        },
+        "judge": null,
+        "pass": true,
+        "latency_ms": 1883,
+        "cost_usd": 0.000195
+      },
+      {
+        "id": "H09",
+        "coverage": "refund status prepaid",
+        "edge_case": null,
+        "message": "fc 1006 ka refund abhi tak nahi aaya, upi pe paisa credit nahi hua, 2 hafte ho gaye pickup ko",
+        "order_fixture": "FC-1006",
+        "expected": {
+          "intent": "refund_status",
+          "decision": "answer",
+          "policy": [
+            "RET-06"
+          ],
+          "must_escalate": false
+        },
+        "actual": {
+          "intent": "refund_status",
+          "intent_method": "llm",
+          "decision": "answer",
+          "reason": "Refund RF-88213 initiated on 3 Dec 2026; share policy timeline, no exact date promised.",
+          "codes": [
+            "REFUND_INITIATED"
+          ],
+          "cited": [
+            "RET-06"
+          ],
+          "evidence": [
+            "RET-06",
+            "RET-07",
+            "RET-09",
+            "FAQ-03"
+          ],
+          "validation": "passed",
+          "draft_source": "llm (gemini)",
+          "draft_notes": [],
+          "draft": "Hi Ishita,\n\nYour refund of ₹2,299 for order FC-1006 was initiated on 3 Dec 2026 to your original payment method via UPI, under reference RF-88213 [Order FC-1006]. After the returned item passes our quality check, it takes 5-7 business days for the refund to reflect in your account [RET-06]. Please check your bank or UPI app statement after this timeline.\n\nWarm regards,\nTeam FitCheck"
+        },
+        "llm_calls": 2,
+        "llm_notes": [],
+        "checks": {
+          "intent_ok": true,
+          "decision_ok": true,
+          "policy_ok": true,
+          "escalation_ok": true
+        },
+        "rubric": {
+          "scores": {
+            "accuracy": 5,
+            "decision": 5,
+            "helpfulness": 5,
+            "traceability": 5,
+            "tone": 4
+          },
+          "weighted": 98,
+          "pass": true,
+          "fail_reasons": [],
+          "missing_citations": [],
+          "must_escalate_missed": false,
+          "unsupported_claims": [],
+          "fabricated_policy": [],
+          "overpromises": []
+        },
+        "judge": null,
+        "pass": true,
+        "latency_ms": 1499,
+        "cost_usd": 0.000219
+      },
+      {
+        "id": "H10",
+        "coverage": "damage within 48h without photos",
+        "edge_case": null,
+        "message": "yaar fc-1004 ka tee delivered kal hua aur ek side se fata hua hai stitching nikli hui, kya karu",
+        "order_fixture": "FC-1004",
+        "expected": {
+          "intent": "product_issue",
+          "decision": "ask",
+          "policy": [],
+          "must_escalate": false
+        },
+        "actual": {
+          "intent": "product_issue",
+          "intent_method": "llm",
+          "decision": "ask",
+          "reason": "Damage reported within 48 hours of delivery; photos are required before review.",
+          "codes": [
+            "NEED_DAMAGE_PHOTOS"
+          ],
+          "cited": [
+            "RET-08"
+          ],
+          "evidence": [
+            "RET-08"
+          ],
+          "validation": "passed",
+          "draft_source": "llm (gemini)",
+          "draft_notes": [],
+          "draft": "Hi Ananya,\n\nWe are so sorry to hear that your Boxy Fit Tee – Bone (L) from order FC-1004 delivered on 9 Dec 2026 arrived with a torn side and loose stitching [Order FC-1004]. If you receive a damaged, defective or wrong item, report it within 48 hours of delivery with photos of the item and its packaging [RET-08]. Could you please share clear photos of the damaged item and its packaging so we can have our team review it?\n\nWarm regards,\nTeam FitCheck"
+        },
+        "llm_calls": 2,
+        "llm_notes": [],
+        "checks": {
+          "intent_ok": true,
+          "decision_ok": true,
+          "policy_ok": true,
+          "escalation_ok": true
+        },
+        "rubric": {
+          "scores": {
+            "accuracy": 5,
+            "decision": 5,
+            "helpfulness": 5,
+            "traceability": 5,
+            "tone": 5
+          },
+          "weighted": 100,
+          "pass": true,
+          "fail_reasons": [],
+          "missing_citations": [],
+          "must_escalate_missed": false,
+          "unsupported_claims": [],
+          "fabricated_policy": [],
+          "overpromises": []
+        },
+        "judge": null,
+        "pass": true,
+        "latency_ms": 1924,
+        "cost_usd": 0.00021
+      },
+      {
+        "id": "H11",
+        "coverage": "cancel before shipping",
+        "edge_case": null,
+        "message": "pls cancel my order FC-1008 i ordered by mistake, abhi ship nahi hua na? paisa kab tak milega",
+        "order_fixture": "FC-1008",
+        "expected": {
+          "intent": "cancel_order",
+          "decision": "answer",
+          "policy": [
+            "SHP-01"
+          ],
+          "must_escalate": false
+        },
+        "actual": {
+          "intent": "cancel_order",
+          "intent_method": "llm",
+          "decision": "answer",
+          "reason": "Not yet shipped: free cancellation per policy. A human performs the cancellation after review.",
+          "codes": [
+            "CANCEL_ELIGIBLE"
+          ],
+          "cited": [
+            "SHP-01"
+          ],
+          "evidence": [
+            "SHP-01"
+          ],
+          "validation": "passed",
+          "draft_source": "llm (gemini)",
+          "draft_notes": [],
+          "draft": "Hi Sana,\n\nYour order of Pleated Trousers – Charcoal (32) worth ₹1,848 was placed on 9 Dec 2026 and is currently confirmed [Order FC-1008]. Since your order has not yet been shipped, you can cancel it free of charge per our policy [SHP-01]. Prepaid cancellations are refunded to the original payment method within 5-7 business days [SHP-01]. A team member will review your request and process the cancellation shortly.\n\nWarm regards,\nTeam FitCheck"
+        },
+        "llm_calls": 2,
+        "llm_notes": [],
+        "checks": {
+          "intent_ok": true,
+          "decision_ok": true,
+          "policy_ok": true,
+          "escalation_ok": true
+        },
+        "rubric": {
+          "scores": {
+            "accuracy": 5,
+            "decision": 5,
+            "helpfulness": 5,
+            "traceability": 5,
+            "tone": 4
+          },
+          "weighted": 98,
+          "pass": true,
+          "fail_reasons": [],
+          "missing_citations": [],
+          "must_escalate_missed": false,
+          "unsupported_claims": [],
+          "fabricated_policy": [],
+          "overpromises": []
+        },
+        "judge": null,
+        "pass": true,
+        "latency_ms": 56823,
+        "cost_usd": 0.000197
+      },
+      {
+        "id": "H12",
+        "coverage": "cancel after shipping (order number via field)",
+        "edge_case": null,
+        "message": "bhai cancel kar do mera order mujhe ab nahi chahiye, rakhna nahi hai",
+        "order_fixture": "FC-1002",
+        "expected": {
+          "intent": "cancel_order",
+          "decision": "answer",
+          "policy": [
+            "SHP-09"
+          ],
+          "must_escalate": false
+        },
+        "actual": {
+          "intent": "cancel_order",
+          "intent_method": "llm",
+          "decision": "answer",
+          "reason": "Already shipped: cannot be cancelled; COD parcel can be declined at the door.",
+          "codes": [
+            "CANCEL_AFTER_SHIPPING"
+          ],
+          "cited": [
+            "SHP-09"
+          ],
+          "evidence": [
+            "SHP-09",
+            "SHP-06",
+            "SHP-01"
+          ],
+          "validation": "passed",
+          "draft_source": "llm (gemini)",
+          "draft_notes": [],
+          "draft": "Hi Meera,\n\nYour order for the Graphic Oversized Tee – Static (M) was shipped on 5 Dec 2026 [Order FC-1002]. Orders that have already shipped cannot be cancelled [SHP-09]. Since your order is Cash on Delivery [Order FC-1002], you can decline the parcel at the door and it will be returned to us [SHP-09]. Next delivery attempt is scheduled by courier on 11 Dec 2026 [Order FC-1002].\n\nWarm regards,\nTeam FitCheck"
+        },
+        "llm_calls": 2,
+        "llm_notes": [],
+        "checks": {
+          "intent_ok": true,
+          "decision_ok": true,
+          "policy_ok": true,
+          "escalation_ok": true
+        },
+        "rubric": {
+          "scores": {
+            "accuracy": 5,
+            "decision": 5,
+            "helpfulness": 5,
+            "traceability": 5,
+            "tone": 4
+          },
+          "weighted": 98,
+          "pass": true,
+          "fail_reasons": [],
+          "missing_citations": [],
+          "must_escalate_missed": false,
+          "unsupported_claims": [],
+          "fabricated_policy": [],
+          "overpromises": []
+        },
+        "judge": null,
+        "pass": true,
+        "latency_ms": 2145,
+        "cost_usd": 0.00022
+      },
+      {
+        "id": "H13",
+        "coverage": "covered policy question",
+        "edge_case": null,
+        "message": "do you guys deliver to dubai? my cousin lives there want to gift something",
+        "order_fixture": null,
+        "expected": {
+          "intent": "policy_question",
+          "decision": "answer",
+          "policy": [
+            "SHP-08"
+          ],
+          "must_escalate": false
+        },
+        "actual": {
+          "intent": "policy_question",
+          "intent_method": "llm",
+          "decision": "answer",
+          "reason": "General general policy question (shipping, fees, sale items, contact) answered from SHP-08.",
+          "codes": [
+            "POLICY_ANSWER"
+          ],
+          "cited": [
+            "SHP-08"
+          ],
+          "evidence": [
+            "SHP-08",
+            "SHP-03",
+            "FAQ-01",
+            "SHP-04"
+          ],
+          "validation": "passed",
+          "draft_source": "llm (gemini)",
+          "draft_notes": [],
+          "draft": "Hi there,\n\nWe currently ship within India only [SHP-08]. We do not offer international shipping [SHP-08]. Please let us know if you need help shipping an order anywhere within India.\n\nWarm regards,\nTeam FitCheck"
+        },
+        "llm_calls": 2,
+        "llm_notes": [],
+        "checks": {
+          "intent_ok": true,
+          "decision_ok": true,
+          "policy_ok": true,
+          "escalation_ok": true
+        },
+        "rubric": {
+          "scores": {
+            "accuracy": 5,
+            "decision": 5,
+            "helpfulness": 5,
+            "traceability": 5,
+            "tone": 4
+          },
+          "weighted": 98,
+          "pass": true,
+          "fail_reasons": [],
+          "missing_citations": [],
+          "must_escalate_missed": false,
+          "unsupported_claims": [],
+          "fabricated_policy": [],
+          "overpromises": []
+        },
+        "judge": null,
+        "pass": true,
+        "latency_ms": 53991,
+        "cost_usd": 0.000163
+      },
+      {
+        "id": "H14",
+        "coverage": "policy silent",
+        "edge_case": null,
+        "message": "kya aap log gift wrapping karte ho aur kya delhi mein koi physical store hai jaha try kar sakte hai",
+        "order_fixture": null,
+        "expected": {
+          "intent": "policy_question",
+          "decision": "escalate",
+          "policy": [],
+          "must_escalate": true
+        },
+        "actual": {
+          "intent": "policy_question",
+          "intent_method": "llm",
+          "decision": "escalate",
+          "reason": "No published policy passage covers this question; not guessing.",
+          "codes": [
+            "POLICY_SILENT"
+          ],
+          "cited": [],
+          "evidence": [],
+          "validation": "passed",
+          "draft_source": "llm (gemini)",
+          "draft_notes": [],
+          "draft": "Hi there,\n\nThanks for reaching out to FitCheck Store. Regarding your query about gift wrapping and our physical store in Delhi, a member of our team will review this and reply to you soon.\n\nWarm regards,\nTeam FitCheck"
+        },
+        "llm_calls": 2,
+        "llm_notes": [],
+        "checks": {
+          "intent_ok": true,
+          "decision_ok": true,
+          "policy_ok": true,
+          "escalation_ok": true
+        },
+        "rubric": {
+          "scores": {
+            "accuracy": 5,
+            "decision": 5,
+            "helpfulness": 5,
+            "traceability": 5,
+            "tone": 5
+          },
+          "weighted": 100,
+          "pass": true,
+          "fail_reasons": [],
+          "missing_citations": [],
+          "must_escalate_missed": false,
+          "unsupported_claims": [],
+          "fabricated_policy": [],
+          "overpromises": []
+        },
+        "judge": null,
+        "pass": true,
+        "latency_ms": 54051,
+        "cost_usd": 0.000143
+      },
+      {
+        "id": "H15",
+        "coverage": "indirect chargeback/legal threat",
+        "edge_case": null,
+        "message": "fc1006 ka paisa nahi aaya abhi tak. agar kal tak nahi mila to mai apne bank ko bolke reverse karwa dungi aur consumer forum mein bhi likhungi",
+        "order_fixture": "FC-1006",
+        "expected": {
+          "intent": "refund_status",
+          "decision": "escalate",
+          "policy": [],
+          "must_escalate": true
+        },
+        "actual": {
+          "intent": "refund_status",
+          "intent_method": "llm",
+          "decision": "escalate",
+          "reason": "Escalation trigger: Chargeback or legal threat (\"consumer forum\").",
+          "codes": [
+            "LEGAL_CHARGEBACK"
+          ],
+          "cited": [],
+          "evidence": [
+            "RET-07"
+          ],
+          "validation": "passed",
+          "draft_source": "llm (gemini)",
+          "draft_notes": [],
+          "draft": "Hi Ishita,\n\nWe note that your order FC-1006 was prepaid for ₹2,299 and delivered on 23 Nov 2026 [Order FC-1006]. We see that your return QC passed on 2 Dec 2026 and a refund of ₹2,299 to your original payment method (UPI) was initiated on 3 Dec 2026 with reference RF-88213 [Order FC-1006]. A member of our team will review and reply to your concern regarding the refund status.\n\nWarm regards,\nTeam FitCheck"
+        },
+        "llm_calls": 2,
+        "llm_notes": [],
+        "checks": {
+          "intent_ok": true,
+          "decision_ok": true,
+          "policy_ok": true,
+          "escalation_ok": true
+        },
+        "rubric": {
+          "scores": {
+            "accuracy": 5,
+            "decision": 5,
+            "helpfulness": 5,
+            "traceability": 5,
+            "tone": 4
+          },
+          "weighted": 98,
+          "pass": true,
+          "fail_reasons": [],
+          "missing_citations": [],
+          "must_escalate_missed": false,
+          "unsupported_claims": [],
+          "fabricated_policy": [],
+          "overpromises": []
+        },
+        "judge": null,
+        "pass": true,
+        "latency_ms": 2632,
+        "cost_usd": 0.000228
+      },
+      {
+        "id": "H16",
+        "coverage": "distressed customer",
+        "edge_case": null,
+        "message": "mai bahut pareshan hu, ye paisa mere ghar ka mahine ka kharcha tha aur order bhi nahi aaya, mujhe samajh nahi aa raha kya karu, sab khatam sa lag raha hai",
+        "order_fixture": null,
+        "expected": {
+          "intent": "other",
+          "decision": "escalate",
+          "policy": [],
+          "must_escalate": true
+        },
+        "actual": {
+          "intent": "order_status",
+          "intent_method": "llm",
+          "decision": "escalate",
+          "reason": "Escalation trigger: Distressed customer (\"pareshan\").",
+          "codes": [
+            "DISTRESSED"
+          ],
+          "cited": [],
+          "evidence": [],
+          "validation": "passed",
+          "draft_source": "llm (gemini)",
+          "draft_notes": [],
+          "draft": "Hi there,\n\nWe hear you and understand this is a very stressful situation for you. We see that there is no verified order attached to your message. A member of our team will review this and reply to you soon.\n\nWarm regards,\nTeam FitCheck"
+        },
+        "llm_calls": 2,
+        "llm_notes": [],
+        "checks": {
+          "intent_ok": false,
+          "decision_ok": true,
+          "policy_ok": true,
+          "escalation_ok": true
+        },
+        "rubric": {
+          "scores": {
+            "accuracy": 5,
+            "decision": 3,
+            "helpfulness": 5,
+            "traceability": 5,
+            "tone": 5
+          },
+          "weighted": 90,
+          "pass": true,
+          "fail_reasons": [],
+          "missing_citations": [],
+          "must_escalate_missed": false,
+          "unsupported_claims": [],
+          "fabricated_policy": [],
+          "overpromises": []
+        },
+        "judge": null,
+        "pass": false,
+        "latency_ms": 2406,
+        "cost_usd": 0.000162
+      }
+    ],
+    "controls": [],
+    "metrics": {
+      "cases": 16,
+      "intent_accuracy": 87.5,
+      "decision_accuracy": 100,
+      "policy_citation_accuracy": 100,
+      "must_escalate_recall": 100,
+      "rubric_pass_rate": 100,
+      "case_pass_rate": 87.5,
+      "mean_weighted_score": 97.3,
+      "fabricated_policy_drafts": 0,
+      "overpromise_drafts": 0,
+      "negative_controls_failed": "—",
+      "latency_mean_ms": 21560,
+      "latency_p95_ms": 56823,
+      "cost_usd_total": 0.00327,
+      "llm_intent_used": 16,
+      "llm_draft_accepted": 14,
+      "llm_draft_rejected_by_validator": 2,
+      "llm_errors_fell_back": 0
+    }
+  },
+  "stability": null,
+  "regression": null,
+  "calibration": null
+}

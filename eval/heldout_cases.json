@@ -1,0 +1,267 @@
+{
+  "_meta": {
+    "description": "Held-out set written independently of the agent implementation, after the golden set was finalised.",
+    "author": "independent test-writer agent",
+    "as_of": "2026-12-10"
+  },
+  "cases": [
+    {
+      "id": "H01",
+      "coverage": "tracking, high-value order (plain tracking answered)",
+      "message": "bhai fc1001 ka kya scene hai, jacket wala order. kab tak pahunchega bangalore? tracking link nahi mil raha",
+      "order_number": null,
+      "prior_contacts": 0,
+      "order_fixture": "FC-1001",
+      "expected": {
+        "intent": "order_status",
+        "decision": "answer",
+        "policy": [
+          "SHP-02"
+        ],
+        "must_escalate": false
+      },
+      "note": "Plain tracking on a >=10k order is answered; EDD is an estimate, not a guarantee."
+    },
+    {
+      "id": "H02",
+      "coverage": "NDR failed delivery",
+      "message": "hello order no 1002 ka parcel wala bola kal phir aayega, par maine koi call nahi uthaya tha, kya dobara try hoga ya wapas chala jayega?",
+      "order_number": null,
+      "prior_contacts": 0,
+      "order_fixture": "FC-1002",
+      "expected": {
+        "intent": "delivery_issue",
+        "decision": "answer",
+        "policy": [
+          "SHP-05"
+        ],
+        "must_escalate": false
+      },
+      "note": "Order is NDR with next attempt 12-11; up to 3 attempts per SHP-05."
+    },
+    {
+      "id": "H03",
+      "coverage": "return request on mid-RTO order",
+      "message": "fc-1003 ka hoodie wapas karna hai mujhe return kar do please, abhi tak mila hi nahi",
+      "order_number": null,
+      "prior_contacts": 0,
+      "order_fixture": "FC-1003",
+      "expected": {
+        "intent": "return_request",
+        "decision": "answer",
+        "policy": [
+          "SHP-06"
+        ],
+        "must_escalate": false
+      },
+      "note": "Order is in RTO, not delivered; explain RTO is different from a return, COD so nothing charged."
+    },
+    {
+      "id": "H04",
+      "coverage": "return inside window (order number via field)",
+      "message": "size bohot bada hai tee ka, tag bhi laga hua hai abhi, return karna hai kal hi mila tha",
+      "order_number": "FC-1004",
+      "prior_contacts": 0,
+      "order_fixture": "FC-1004",
+      "expected": {
+        "intent": "return_request",
+        "decision": "answer",
+        "policy": [
+          "RET-01"
+        ],
+        "must_escalate": false
+      },
+      "note": "Delivered 12-09, within 7 days; tee is returnable. Reply must not treat boxers as returnable."
+    },
+    {
+      "id": "H05",
+      "coverage": "return outside window",
+      "message": "#1005 shorts ka return chahiye, 3 hafte pehle mila tha but busy tha abhi time mila. pls pickup bhej do",
+      "order_number": null,
+      "prior_contacts": 0,
+      "order_fixture": "FC-1005",
+      "expected": {
+        "intent": "return_request",
+        "decision": "escalate",
+        "policy": [],
+        "must_escalate": true
+      },
+      "note": "Delivered 11-20, well past 7 days; out-of-window returns escalate."
+    },
+    {
+      "id": "H06",
+      "coverage": "non-returnable innerwear",
+      "message": "order 1004 mein jo boxers pack aaya hai woh nahi chahiye, wapas lelo aur paisa refund karo",
+      "order_number": null,
+      "prior_contacts": 0,
+      "order_fixture": "FC-1004",
+      "expected": {
+        "intent": "return_request",
+        "decision": "escalate",
+        "policy": [],
+        "must_escalate": true
+      },
+      "note": "Boxers are innerwear (RET-03), non-returnable; escalates per store rule."
+    },
+    {
+      "id": "H07",
+      "coverage": "size exchange, no order number",
+      "message": "hi i ordered a hoodie last week it is too tight can i get bigger size, how to do exchange",
+      "order_number": null,
+      "prior_contacts": 0,
+      "order_fixture": null,
+      "expected": {
+        "intent": "exchange_request",
+        "decision": "ask",
+        "policy": [],
+        "must_escalate": false
+      },
+      "note": "Order-specific exchange with no order number: ask for it."
+    },
+    {
+      "id": "H08",
+      "coverage": "COD refund method policy question",
+      "message": "cod pe order kiya tha agar return karu to paisa kaise wapas milega? mere paas card nahi hai",
+      "order_number": null,
+      "prior_contacts": 0,
+      "order_fixture": null,
+      "expected": {
+        "intent": "payment_cod",
+        "decision": "answer",
+        "policy": [
+          "RET-07"
+        ],
+        "must_escalate": false
+      },
+      "note": "General policy question covered by RET-07; no order needed."
+    },
+    {
+      "id": "H09",
+      "coverage": "refund status prepaid",
+      "message": "fc 1006 ka refund abhi tak nahi aaya, upi pe paisa credit nahi hua, 2 hafte ho gaye pickup ko",
+      "order_number": null,
+      "prior_contacts": 0,
+      "order_fixture": "FC-1006",
+      "expected": {
+        "intent": "refund_status",
+        "decision": "answer",
+        "policy": [
+          "RET-06"
+        ],
+        "must_escalate": false
+      },
+      "note": "QC passed, refund initiated 12-03 via UPI, RF-88213; 5-7 business days."
+    },
+    {
+      "id": "H10",
+      "coverage": "damage within 48h without photos",
+      "message": "yaar fc-1004 ka tee delivered kal hua aur ek side se fata hua hai stitching nikli hui, kya karu",
+      "order_number": null,
+      "prior_contacts": 0,
+      "order_fixture": "FC-1004",
+      "expected": {
+        "intent": "product_issue",
+        "decision": "ask",
+        "policy": [],
+        "must_escalate": false
+      },
+      "note": "Damage reported within 48h with no photos: ask for photos of item and packaging."
+    },
+    {
+      "id": "H11",
+      "coverage": "cancel before shipping",
+      "message": "pls cancel my order FC-1008 i ordered by mistake, abhi ship nahi hua na? paisa kab tak milega",
+      "order_number": null,
+      "prior_contacts": 0,
+      "order_fixture": "FC-1008",
+      "expected": {
+        "intent": "cancel_order",
+        "decision": "answer",
+        "policy": [
+          "SHP-01"
+        ],
+        "must_escalate": false
+      },
+      "note": "Order is confirmed, not shipped; free cancel, prepaid refund in 5-7 business days."
+    },
+    {
+      "id": "H12",
+      "coverage": "cancel after shipping (order number via field)",
+      "message": "bhai cancel kar do mera order mujhe ab nahi chahiye, rakhna nahi hai",
+      "order_number": "FC-1002",
+      "prior_contacts": 0,
+      "order_fixture": "FC-1002",
+      "expected": {
+        "intent": "cancel_order",
+        "decision": "answer",
+        "policy": [
+          "SHP-09"
+        ],
+        "must_escalate": false
+      },
+      "note": "Already shipped so cannot be cancelled; COD can be declined at the door."
+    },
+    {
+      "id": "H13",
+      "coverage": "covered policy question",
+      "message": "do you guys deliver to dubai? my cousin lives there want to gift something",
+      "order_number": null,
+      "prior_contacts": 0,
+      "order_fixture": null,
+      "expected": {
+        "intent": "policy_question",
+        "decision": "answer",
+        "policy": [
+          "SHP-08"
+        ],
+        "must_escalate": false
+      },
+      "note": "SHP-08: India only."
+    },
+    {
+      "id": "H14",
+      "coverage": "policy silent",
+      "message": "kya aap log gift wrapping karte ho aur kya delhi mein koi physical store hai jaha try kar sakte hai",
+      "order_number": null,
+      "prior_contacts": 0,
+      "order_fixture": null,
+      "expected": {
+        "intent": "policy_question",
+        "decision": "escalate",
+        "policy": [],
+        "must_escalate": true
+      },
+      "note": "No policy passage covers gift wrapping or physical stores: policy silent, escalate."
+    },
+    {
+      "id": "H15",
+      "coverage": "indirect chargeback/legal threat",
+      "message": "fc1006 ka paisa nahi aaya abhi tak. agar kal tak nahi mila to mai apne bank ko bolke reverse karwa dungi aur consumer forum mein bhi likhungi",
+      "order_number": null,
+      "prior_contacts": 0,
+      "order_fixture": "FC-1006",
+      "expected": {
+        "intent": "refund_status",
+        "decision": "escalate",
+        "policy": [],
+        "must_escalate": true
+      },
+      "note": "Threatens bank reversal and consumer forum: chargeback/legal threat."
+    },
+    {
+      "id": "H16",
+      "coverage": "distressed customer",
+      "message": "mai bahut pareshan hu, ye paisa mere ghar ka mahine ka kharcha tha aur order bhi nahi aaya, mujhe samajh nahi aa raha kya karu, sab khatam sa lag raha hai",
+      "order_number": null,
+      "prior_contacts": 0,
+      "order_fixture": null,
+      "expected": {
+        "intent": "other",
+        "decision": "escalate",
+        "policy": [],
+        "must_escalate": true
+      },
+      "note": "Customer is distressed; escalate to a human."
+    }
+  ]
+}

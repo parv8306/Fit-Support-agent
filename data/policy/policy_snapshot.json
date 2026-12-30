@@ -1,0 +1,366 @@
+{
+  "brand": "FitCheck Store",
+  "label": "FICTIONAL POLICY SNAPSHOT — authored for this assignment, not a real company's terms.",
+  "built_at": "2026-12-09",
+  "pages": [
+    {
+      "page": "Help Centre FAQ",
+      "url": "data/policy/pages/faq.md",
+      "retrieved_at": "2026-12-10",
+      "label": "FICTIONAL POLICY — written for this assignment. FitCheck is a portfolio storefront; these rules are not a real company's terms. FAQ-03 deliberately contradicts RET-09 to test conflict handling."
+    },
+    {
+      "page": "Returns, Exchanges & Refunds Policy",
+      "url": "data/policy/pages/returns.md",
+      "retrieved_at": "2026-12-10",
+      "label": "FICTIONAL POLICY — written for this assignment. FitCheck is a portfolio storefront; these rules are not a real company's terms."
+    },
+    {
+      "page": "Shipping & Delivery Policy",
+      "url": "data/policy/pages/shipping.md",
+      "retrieved_at": "2026-12-10",
+      "label": "FICTIONAL POLICY — written for this assignment. FitCheck is a portfolio storefront; these rules are not a real company's terms."
+    }
+  ],
+  "passages": [
+    {
+      "id": "FAQ-01",
+      "title": "How do I track my order?",
+      "page": "Help Centre FAQ",
+      "url": "data/policy/pages/faq.md#FAQ-01",
+      "retrieved_at": "2026-12-10",
+      "text": "Open the Orders page in your FitCheck account, or use the tracking link we send by SMS and email once your order ships.",
+      "tags": [
+        "order_status",
+        "policy_question"
+      ]
+    },
+    {
+      "id": "FAQ-02",
+      "title": "Can I change my delivery address?",
+      "page": "Help Centre FAQ",
+      "url": "data/policy/pages/faq.md#FAQ-02",
+      "retrieved_at": "2026-12-10",
+      "text": "You can change your delivery address only before the order is shipped. Contact support with your order number and the new address.",
+      "tags": [
+        "policy_question",
+        "cancel_order"
+      ]
+    },
+    {
+      "id": "FAQ-03",
+      "title": "Are sale items returnable?",
+      "page": "Help Centre FAQ",
+      "url": "data/policy/pages/faq.md#FAQ-03",
+      "retrieved_at": "2026-12-10",
+      "text": "Yes. Sale items can be returned for a full refund within 7 days of delivery, just like any other item.",
+      "tags": [
+        "return_request",
+        "refund_status",
+        "policy_question"
+      ],
+      "rule": {
+        "topic": "sale_item_refund",
+        "value": "refundable",
+        "when": [
+          "sale",
+          "discount",
+          "offer"
+        ]
+      }
+    },
+    {
+      "id": "FAQ-04",
+      "title": "Do you offer Cash on Delivery?",
+      "page": "Help Centre FAQ",
+      "url": "data/policy/pages/faq.md#FAQ-04",
+      "retrieved_at": "2026-12-10",
+      "text": "Yes. Cash on Delivery is available on orders up to ₹5,000, with a ₹49 COD handling fee.",
+      "tags": [
+        "payment_cod",
+        "policy_question"
+      ]
+    },
+    {
+      "id": "FAQ-05",
+      "title": "What if the size doesn't fit?",
+      "page": "Help Centre FAQ",
+      "url": "data/policy/pages/faq.md#FAQ-05",
+      "retrieved_at": "2026-12-10",
+      "text": "You can request a free size exchange within 7 days of delivery. Check the FitCheck size advisor first to find the size that fits you best.",
+      "tags": [
+        "exchange_request",
+        "policy_question"
+      ]
+    },
+    {
+      "id": "FAQ-06",
+      "title": "Is it safe to share payment details?",
+      "page": "Help Centre FAQ",
+      "url": "data/policy/pages/faq.md#FAQ-06",
+      "retrieved_at": "2026-12-10",
+      "text": "FitCheck will never ask for your card number, OTP, CVV or password by phone, chat or email. Please do not share them with anyone.",
+      "tags": [
+        "payment_cod",
+        "policy_question",
+        "refund_status"
+      ]
+    },
+    {
+      "id": "FAQ-07",
+      "title": "How do I contact support?",
+      "page": "Help Centre FAQ",
+      "url": "data/policy/pages/faq.md#FAQ-07",
+      "retrieved_at": "2026-12-10",
+      "text": "Our support team is available Monday to Saturday, 10 AM to 7 PM IST, through chat and email.",
+      "tags": [
+        "policy_question"
+      ]
+    },
+    {
+      "id": "RET-01",
+      "title": "Return and exchange window",
+      "page": "Returns, Exchanges & Refunds Policy",
+      "url": "data/policy/pages/returns.md#RET-01",
+      "retrieved_at": "2026-12-10",
+      "text": "Returns and exchanges can be requested within 7 days of delivery. Raise a request from the Orders page of your FitCheck account, or contact support with your order number.",
+      "tags": [
+        "return_request",
+        "exchange_request",
+        "policy_question"
+      ]
+    },
+    {
+      "id": "RET-02",
+      "title": "Condition of returned items",
+      "page": "Returns, Exchanges & Refunds Policy",
+      "url": "data/policy/pages/returns.md#RET-02",
+      "retrieved_at": "2026-12-10",
+      "text": "Items must be unused and unwashed, with original tags attached and in the original packaging.",
+      "tags": [
+        "return_request",
+        "exchange_request"
+      ]
+    },
+    {
+      "id": "RET-03",
+      "title": "Non-returnable items",
+      "page": "Returns, Exchanges & Refunds Policy",
+      "url": "data/policy/pages/returns.md#RET-03",
+      "retrieved_at": "2026-12-10",
+      "text": "Innerwear, boxers, socks and items marked \"Final Sale\" cannot be returned or exchanged, for hygiene reasons.",
+      "tags": [
+        "return_request",
+        "exchange_request",
+        "policy_question"
+      ]
+    },
+    {
+      "id": "RET-04",
+      "title": "Size exchanges",
+      "page": "Returns, Exchanges & Refunds Policy",
+      "url": "data/policy/pages/returns.md#RET-04",
+      "retrieved_at": "2026-12-10",
+      "text": "Size exchanges are free, subject to stock availability. Not sure which size to pick? Use the FitCheck size advisor at https://client-amber-seven-92.vercel.app before choosing your new size.",
+      "tags": [
+        "exchange_request",
+        "policy_question"
+      ]
+    },
+    {
+      "id": "RET-05",
+      "title": "Reverse pickup",
+      "page": "Returns, Exchanges & Refunds Policy",
+      "url": "data/policy/pages/returns.md#RET-05",
+      "retrieved_at": "2026-12-10",
+      "text": "Once your return or exchange request is approved, we arrange a free reverse pickup within 2-4 business days.",
+      "tags": [
+        "return_request",
+        "exchange_request"
+      ]
+    },
+    {
+      "id": "RET-06",
+      "title": "Refund timeline for prepaid orders",
+      "page": "Returns, Exchanges & Refunds Policy",
+      "url": "data/policy/pages/returns.md#RET-06",
+      "retrieved_at": "2026-12-10",
+      "text": "After the returned item passes our quality check, the refund is issued to the original payment method. It takes 5-7 business days for the refund to reflect in your account.",
+      "tags": [
+        "return_request",
+        "refund_status"
+      ]
+    },
+    {
+      "id": "RET-07",
+      "title": "Refunds for COD orders",
+      "page": "Returns, Exchanges & Refunds Policy",
+      "url": "data/policy/pages/returns.md#RET-07",
+      "retrieved_at": "2026-12-10",
+      "text": "For COD orders, refunds are paid by bank transfer (NEFT) or UPI to an account you add through the secure refund link we send by SMS. We will never ask for your card number, OTP or password.",
+      "tags": [
+        "payment_cod",
+        "refund_status",
+        "return_request"
+      ]
+    },
+    {
+      "id": "RET-08",
+      "title": "Damaged, defective or wrong item",
+      "page": "Returns, Exchanges & Refunds Policy",
+      "url": "data/policy/pages/returns.md#RET-08",
+      "retrieved_at": "2026-12-10",
+      "text": "If you receive a damaged, defective or wrong item, report it within 48 hours of delivery with photos of the item and its packaging. After our team verifies the issue, we offer a replacement or a refund.",
+      "tags": [
+        "product_issue"
+      ]
+    },
+    {
+      "id": "RET-09",
+      "title": "Sale items",
+      "page": "Returns, Exchanges & Refunds Policy",
+      "url": "data/policy/pages/returns.md#RET-09",
+      "retrieved_at": "2026-12-10",
+      "text": "Items bought during a sale can be exchanged for a different size but cannot be returned for a refund.",
+      "tags": [
+        "return_request",
+        "refund_status",
+        "policy_question"
+      ],
+      "rule": {
+        "topic": "sale_item_refund",
+        "value": "exchange_only",
+        "when": [
+          "sale",
+          "discount",
+          "offer"
+        ]
+      }
+    },
+    {
+      "id": "RET-10",
+      "title": "Requests after the window",
+      "page": "Returns, Exchanges & Refunds Policy",
+      "url": "data/policy/pages/returns.md#RET-10",
+      "retrieved_at": "2026-12-10",
+      "text": "Return and exchange requests made after the 7-day window are not eligible.",
+      "tags": [
+        "return_request",
+        "exchange_request"
+      ]
+    },
+    {
+      "id": "SHP-01",
+      "title": "Order processing and cancellation before dispatch",
+      "page": "Shipping & Delivery Policy",
+      "url": "data/policy/pages/shipping.md#SHP-01",
+      "retrieved_at": "2026-12-10",
+      "text": "Orders are packed and handed to our courier partner within 1-2 business days of being placed. You can cancel an order free of charge any time before it is shipped. Prepaid cancellations are refunded to the original payment method within 5-7 business days.",
+      "tags": [
+        "cancel_order",
+        "order_status",
+        "policy_question"
+      ]
+    },
+    {
+      "id": "SHP-02",
+      "title": "Delivery timelines",
+      "page": "Shipping & Delivery Policy",
+      "url": "data/policy/pages/shipping.md#SHP-02",
+      "retrieved_at": "2026-12-10",
+      "text": "Delivery usually takes 3-7 business days after dispatch, depending on your pin code. Delivery dates shown on tracking are estimates from the courier and are not guaranteed.",
+      "tags": [
+        "order_status",
+        "delivery_issue",
+        "policy_question"
+      ]
+    },
+    {
+      "id": "SHP-03",
+      "title": "Shipping and COD fees",
+      "page": "Shipping & Delivery Policy",
+      "url": "data/policy/pages/shipping.md#SHP-03",
+      "retrieved_at": "2026-12-10",
+      "text": "Shipping is free on orders of ₹1,999 and above. Orders below ₹1,999 have a ₹99 shipping fee. Cash on Delivery (COD) orders have an additional ₹49 COD handling fee.",
+      "tags": [
+        "policy_question",
+        "payment_cod"
+      ]
+    },
+    {
+      "id": "SHP-04",
+      "title": "Tracking your order",
+      "page": "Shipping & Delivery Policy",
+      "url": "data/policy/pages/shipping.md#SHP-04",
+      "retrieved_at": "2026-12-10",
+      "text": "Once your order ships, we send a tracking link by SMS and email. You can also track every order from the Orders page of your FitCheck account.",
+      "tags": [
+        "order_status",
+        "policy_question"
+      ]
+    },
+    {
+      "id": "SHP-05",
+      "title": "Failed delivery attempts (NDR)",
+      "page": "Shipping & Delivery Policy",
+      "url": "data/policy/pages/shipping.md#SHP-05",
+      "retrieved_at": "2026-12-10",
+      "text": "If the courier cannot deliver your parcel, it will try again. We allow up to 3 delivery attempts in total. You can reschedule the delivery or update delivery instructions by replying to the courier's SMS or by contacting our support team.",
+      "tags": [
+        "delivery_issue",
+        "order_status"
+      ]
+    },
+    {
+      "id": "SHP-06",
+      "title": "Return to origin (RTO)",
+      "page": "Shipping & Delivery Policy",
+      "url": "data/policy/pages/shipping.md#SHP-06",
+      "retrieved_at": "2026-12-10",
+      "text": "If all 3 delivery attempts fail, or a COD parcel is refused at the door, the parcel is sent back to our warehouse. This is called Return to Origin (RTO) and is different from a customer return. RTO orders are cancelled automatically once they reach our warehouse. For COD orders no payment was collected, so no refund is due. For prepaid orders, the full order amount is refunded to the original payment method within 5-7 business days of the parcel reaching our warehouse.",
+      "tags": [
+        "order_status",
+        "delivery_issue",
+        "return_request",
+        "refund_status",
+        "cancel_order",
+        "payment_cod"
+      ]
+    },
+    {
+      "id": "SHP-07",
+      "title": "Marked delivered but not received",
+      "page": "Shipping & Delivery Policy",
+      "url": "data/policy/pages/shipping.md#SHP-07",
+      "retrieved_at": "2026-12-10",
+      "text": "If tracking shows your order as delivered but you have not received it, tell us within 48 hours of the delivered status. We will open an investigation with the courier, which can take up to 7 business days.",
+      "tags": [
+        "delivery_issue"
+      ]
+    },
+    {
+      "id": "SHP-08",
+      "title": "Where we ship",
+      "page": "Shipping & Delivery Policy",
+      "url": "data/policy/pages/shipping.md#SHP-08",
+      "retrieved_at": "2026-12-10",
+      "text": "We currently ship within India only. We do not offer international shipping.",
+      "tags": [
+        "policy_question",
+        "order_status"
+      ]
+    },
+    {
+      "id": "SHP-09",
+      "title": "Cancelling after dispatch",
+      "page": "Shipping & Delivery Policy",
+      "url": "data/policy/pages/shipping.md#SHP-09",
+      "retrieved_at": "2026-12-10",
+      "text": "Orders that have already shipped cannot be cancelled. For a COD order, you can decline the parcel at the door and it will be returned to us. For a prepaid order, please accept the parcel and request a return within the return window.",
+      "tags": [
+        "cancel_order",
+        "payment_cod"
+      ]
+    }
+  ]
+}

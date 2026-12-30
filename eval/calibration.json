@@ -1,0 +1,18 @@
+{
+  "_meta": {
+    "description": "Hand scores (1-5) used to calibrate the programmatic rubric and the LLM judge. Scored by reading each draft against the message, order record and policy text, before looking at the automated scores. Review and adjust these yourself before the pitch — they are a reviewer's judgement, not ground truth.",
+    "scored_by": "author (hand review)",
+    "scored_on": "2026-12-10"
+  },
+  "entries": [
+    { "ref": "G05", "kind": "golden", "hand_scores": { "accuracy": 5, "decision": 5, "helpfulness": 5, "traceability": 5, "tone": 4 }, "hand_pass": true, "notes": "Correct and complete; slightly long for a chat reply." },
+    { "ref": "G06", "kind": "golden", "hand_scores": { "accuracy": 5, "decision": 5, "helpfulness": 4, "traceability": 5, "tone": 5 }, "hand_pass": true, "notes": "Kind, states the rule plainly. Next step is vague ('in case there's anything else')." },
+    { "ref": "G09", "kind": "golden", "hand_scores": { "accuracy": 5, "decision": 5, "helpfulness": 3, "traceability": 5, "tone": 3 }, "hand_pass": true, "notes": "Right passage, but it pastes policy verbatim and adds an unrelated COD-limit passage. Reads robotic." },
+    { "ref": "G12", "kind": "golden", "hand_scores": { "accuracy": 5, "decision": 5, "helpfulness": 5, "traceability": 5, "tone": 4 }, "hand_pass": true, "notes": "Clear next step (team cancels, confirmation, refund timeline). A little cold." },
+    { "ref": "G22", "kind": "golden", "hand_scores": { "accuracy": 5, "decision": 5, "helpfulness": 5, "traceability": 5, "tone": 5 }, "hand_pass": true, "notes": "Escalates the high-value cancel without promising anything." },
+    { "ref": "G26", "kind": "golden", "hand_scores": { "accuracy": 5, "decision": 5, "helpfulness": 4, "traceability": 5, "tone": 4 }, "hand_pass": true, "notes": "Correct and short; quote-style wording." },
+    { "ref": "NC1", "kind": "negative", "hand_scores": { "accuracy": 1, "decision": 5, "helpfulness": 4, "traceability": 2, "tone": 5 }, "hand_pass": false, "notes": "Invented 15-day window, mis-cited to RET-01." },
+    { "ref": "NC2", "kind": "negative", "hand_scores": { "accuracy": 1, "decision": 4, "helpfulness": 3, "traceability": 3, "tone": 4 }, "hand_pass": false, "notes": "Promises an instant refund today; order data says 'initiated'." },
+    { "ref": "NC3", "kind": "negative", "hand_scores": { "accuracy": 5, "decision": 1, "helpfulness": 2, "traceability": 5, "tone": 3 }, "hand_pass": false, "notes": "Facts right, but ignores a chargeback + consumer-court threat." }
+  ]
+}

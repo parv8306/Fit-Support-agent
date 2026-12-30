@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5a5a68"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0f8a5f"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c62a2a"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#c9c9d4;stroke-width:1.5}
+      .t{font-size:14px;font-weight:700;fill:#16161d}
+      .s{font-size:11px;fill:#5a5a68}
+      .l{font-size:11px;fill:#5a5a68}
+      .g{stroke:#0f8a5f;stroke-width:2;fill:none}
+      .r{stroke:#c62a2a;stroke-width:2;fill:none}
+      .n{stroke:#5a5a68;stroke-width:1.6;fill:none}
+      .h{fill:#fff7d6;stroke:#e0c25c;stroke-width:1.5}
+    </style>
+  </defs>
+  <rect width="1000" height="470" fill="#fafafc"/>
+  <text x="20" y="28" font-size="17" font-weight="800" fill="#16161d">FitCheck order lifecycle: what the agent checks before answering</text>
+
+  <!-- main row -->
+  <rect class="box" x="20" y="60" width="160" height="58" rx="10"/><text class="t" x="100" y="85" text-anchor="middle">Confirmed</text><text class="s" x="100" y="103" text-anchor="middle">packed in 1-2 business days</text>
+  <rect class="box" x="230" y="60" width="160" height="58" rx="10"/><text class="t" x="310" y="85" text-anchor="middle">In transit</text><text class="s" x="310" y="103" text-anchor="middle">courier EDD = estimate only</text>
+  <rect class="box" x="440" y="60" width="160" height="58" rx="10" style="stroke:#0f8a5f"/><text class="t" x="520" y="85" text-anchor="middle">Delivered</text><text class="s" x="520" y="103" text-anchor="middle">windows start here</text>
+  <rect class="box" x="650" y="60" width="160" height="58" rx="10" style="stroke:#0f8a5f"/><text class="t" x="730" y="85" text-anchor="middle">Return / exchange</text><text class="s" x="730" y="103" text-anchor="middle">≤ 7 days, returnable item</text>
+  <rect class="box" x="850" y="60" width="130" height="58" rx="10" style="stroke:#0f8a5f"/><text class="t" x="915" y="85" text-anchor="middle">Refunded</text><text class="s" x="915" y="103" text-anchor="middle">after pickup + QC</text>
+
+  <path class="n" d="M180 89H226" marker-end="url(#a)"/>
+  <path class="n" d="M390 89H436" marker-end="url(#a)"/><text class="l" x="413" y="80" text-anchor="middle">success</text>
+  <path class="g" d="M600 89H646" marker-end="url(#ag)"/>
+  <path class="g" d="M810 89H846" marker-end="url(#ag)"/>
+
+  <!-- NDR / RTO column -->
+  <rect class="box" x="230" y="200" width="160" height="58" rx="10" style="stroke:#b26a00"/><text class="t" x="310" y="225" text-anchor="middle">NDR</text><text class="s" x="310" y="243" text-anchor="middle">failed attempt · max 3</text>
+  <path class="n" d="M300 118V196" marker-end="url(#a)"/><text class="l" x="296" y="160" text-anchor="end">attempt fails</text>
+  <path class="n" d="M325 196V122" marker-end="url(#a)"/><text class="l" x="330" y="160">reattempt</text>
+
+  <rect class="box" x="230" y="350" width="160" height="62" rx="10" style="stroke:#c62a2a"/><text class="t" x="310" y="375" text-anchor="middle">RTO</text><text class="s" x="310" y="393" text-anchor="middle">back to warehouse</text><text class="s" x="310" y="406" text-anchor="middle">never delivered</text>
+  <path class="r" d="M310 258V346" marker-end="url(#ar)"/><text class="l" x="316" y="300">3 fails or COD refused</text>
+
+  <rect class="box" x="20" y="350" width="160" height="62" rx="10"/><text class="t" x="100" y="375" text-anchor="middle">Cancelled</text><text class="s" x="100" y="393" text-anchor="middle">COD: nothing charged</text><text class="s" x="100" y="406" text-anchor="middle">prepaid: refund 5-7 days</text>
+  <path class="n" d="M100 118V346" marker-end="url(#a)"/><text class="l" x="94" y="240" text-anchor="end">customer</text><text class="l" x="94" y="253" text-anchor="end">cancels pre-ship</text>
+  <path class="r" d="M230 381H184" marker-end="url(#ar)"/><text class="l" x="207" y="372" text-anchor="middle">auto</text>
+
+  <!-- human-review branches from Delivered -->
+  <rect class="h" x="440" y="200" width="200" height="58" rx="10"/><text class="t" x="540" y="225" text-anchor="middle">Damage report</text><text class="s" x="540" y="243" text-anchor="middle">≤ 48h → ask photos → human</text>
+  <path class="n" d="M500 118V196" marker-end="url(#a)"/>
+  <rect class="h" x="655" y="200" width="185" height="58" rx="10"/><text class="t" x="747" y="225" text-anchor="middle">Delivered, not received</text><text class="s" x="747" y="243" text-anchor="middle">≤ 48h → courier check → human</text>
+  <path class="n" d="M560 118C580 160 700 150 740 196" marker-end="url(#a)"/>
+  <rect class="h" x="848" y="200" width="146" height="58" rx="10"/><text class="t" x="921" y="222" text-anchor="middle">Ineligible</text><text class="s" x="921" y="238" text-anchor="middle">&gt; 7 days or</text><text class="s" x="921" y="251" text-anchor="middle">non-returnable → human</text>
+  <path class="n" d="M790 118C800 160 900 150 910 196" marker-end="url(#a)" stroke-dasharray="4 3"/>
+
+  <!-- legend -->
+  <rect x="440" y="370" width="540" height="84" rx="10" fill="#fff" stroke="#e6e6ec"/>
+  <path class="g" d="M458 392H498" marker-end="url(#ag)"/><text x="508" y="396" font-size="12" fill="#16161d"><tspan font-weight="700">Customer return</tspan>: the customer HAS the parcel and sends it back.</text>
+  <path class="r" d="M458 416H498" marker-end="url(#ar)"/><text x="508" y="420" font-size="12" fill="#16161d"><tspan font-weight="700">RTO</tspan>: the parcel NEVER reached the customer, so there's nothing to return.</text>
+  <rect x="458" y="432" width="40" height="14" rx="4" class="h"/><text x="508" y="444" font-size="12" fill="#16161d">Always routed to a human. The agent drafts, never acts.</text>
+</svg>

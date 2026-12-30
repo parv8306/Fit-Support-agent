@@ -1,0 +1,223 @@
+{
+  "ticket_id": "TKT-44608038",
+  "created_at": "2026-12-09T22:01:01.076Z",
+  "review": {
+    "status": "Pending human review",
+    "note": "Draft only. The system never sends messages, refunds, cancels or edits orders. A human must review, edit if needed, and act in the helpdesk.",
+    "system_actions_taken": []
+  },
+  "input": {
+    "message": "Are sale items returnable for a full refund?",
+    "order_number": null,
+    "prior_contacts": 0,
+    "order_ids_detected": []
+  },
+  "intent": {
+    "intent": "policy_question",
+    "confidence": 0.81,
+    "scores": {
+      "product_issue": 0,
+      "delivery_issue": 0,
+      "cancel_order": 0,
+      "exchange_request": 0,
+      "return_request": 0,
+      "refund_status": 3,
+      "payment_cod": 0,
+      "order_status": 0,
+      "policy_question": 5
+    },
+    "secondary": "refund_status",
+    "method": "rules",
+    "label": "General policy question (shipping, fees, sale items, contact)"
+  },
+  "risk_flags": [],
+  "warnings": [],
+  "decision": {
+    "action": "escalate",
+    "reason": "Policy conflict on \"sale_item_refund\": Help Centre FAQ (FAQ-03) says \"refundable\" vs Returns, Exchanges & Refunds Policy (RET-09) says \"exchange only\".",
+    "reason_codes": [
+      "POLICY_CONFLICT"
+    ],
+    "queue": "Policy Owner — Clarification",
+    "scenario": "esc_policy_conflict"
+  },
+  "order_lookup": {
+    "status": "not_requested",
+    "order_id": null,
+    "error": null,
+    "message": null,
+    "record": null
+  },
+  "verified_facts": [],
+  "assumptions": [
+    "Policy and order windows evaluated as of 2026-12-10."
+  ],
+  "missing_info": [],
+  "policy": {
+    "evidence": [
+      {
+        "id": "FAQ-03",
+        "title": "Are sale items returnable?",
+        "page": "Help Centre FAQ",
+        "url": "data/policy/pages/faq.md#FAQ-03",
+        "retrieved_at": "2026-12-10",
+        "excerpt": "Yes. Sale items can be returned for a full refund within 7 days of delivery, just like any other item.",
+        "score": 0.834
+      },
+      {
+        "id": "RET-09",
+        "title": "Sale items",
+        "page": "Returns, Exchanges & Refunds Policy",
+        "url": "data/policy/pages/returns.md#RET-09",
+        "retrieved_at": "2026-12-10",
+        "excerpt": "Items bought during a sale can be exchanged for a different size but cannot be returned for a refund.",
+        "score": 0.598
+      },
+      {
+        "id": "RET-03",
+        "title": "Non-returnable items",
+        "page": "Returns, Exchanges & Refunds Policy",
+        "url": "data/policy/pages/returns.md#RET-03",
+        "retrieved_at": "2026-12-10",
+        "excerpt": "Innerwear, boxers, socks and items marked \"Final Sale\" cannot be returned or exchanged, for hygiene reasons.",
+        "score": 0.424
+      }
+    ],
+    "cited": [
+      "FAQ-03",
+      "RET-09"
+    ],
+    "silent": false,
+    "conflicts": [
+      {
+        "topic": "sale_item_refund",
+        "passages": [
+          {
+            "id": "FAQ-03",
+            "page": "Help Centre FAQ",
+            "value": "refundable"
+          },
+          {
+            "id": "RET-09",
+            "page": "Returns, Exchanges & Refunds Policy",
+            "value": "exchange_only"
+          }
+        ],
+        "summary": "Help Centre FAQ (FAQ-03) says \"refundable\" vs Returns, Exchanges & Refunds Policy (RET-09) says \"exchange only\""
+      }
+    ]
+  },
+  "draft": {
+    "text": "Hi there,\n\nThanks for checking before you buy or return. Our policy pages currently give different information on this [FAQ-03, RET-09], so rather than guess, I've asked a teammate to confirm the correct rule. We'll get back to you with a clear answer.\n\nWarm regards,\nTeam FitCheck",
+    "customer_text": "Hi there,\n\nThanks for checking before you buy or return. Our policy pages currently give different information on this, so rather than guess, I've asked a teammate to confirm the correct rule. We'll get back to you with a clear answer.\n\nWarm regards,\nTeam FitCheck",
+    "source": "template",
+    "notes": []
+  },
+  "validation": {
+    "status": "passed",
+    "checks": [
+      {
+        "id": "citations",
+        "label": "Citations point to retrieved evidence",
+        "result": "pass",
+        "detail": "2 policy passage(s) cited"
+      },
+      {
+        "id": "policy_claims",
+        "label": "Policy claims match policy text",
+        "result": "pass",
+        "detail": "All durations found in retrieved policy"
+      },
+      {
+        "id": "order_claims",
+        "label": "Order facts match order record",
+        "result": "pass",
+        "detail": "All amounts, dates and references match"
+      },
+      {
+        "id": "no_overpromise",
+        "label": "No promises beyond policy and order data",
+        "result": "pass",
+        "detail": "None found"
+      },
+      {
+        "id": "no_sensitive_request",
+        "label": "Never asks for card number, OTP or password",
+        "result": "pass",
+        "detail": "None found"
+      },
+      {
+        "id": "uncited_policy",
+        "label": "Policy-like statements carry a policy citation",
+        "result": "pass",
+        "detail": "All policy-like sentences cited"
+      },
+      {
+        "id": "decision_consistency",
+        "label": "Draft matches the decision",
+        "result": "pass",
+        "detail": "Draft fits decision \"escalate\""
+      },
+      {
+        "id": "length",
+        "label": "Concise (≤ 170 words)",
+        "result": "pass",
+        "detail": "46 words"
+      }
+    ],
+    "claims": [],
+    "unsupported_claims": [],
+    "fabricated_policy": [],
+    "overpromises": [],
+    "sensitive_requests": [],
+    "cited_passages": [
+      "FAQ-03",
+      "RET-09"
+    ],
+    "word_count": 46
+  },
+  "meta": {
+    "agent_version": "1.0.0",
+    "prompt_version": "p1",
+    "mode": "rules (offline, deterministic)",
+    "retrieval": "hybrid",
+    "as_of": "2026-12-10",
+    "latency_ms": 36,
+    "llm_calls": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "cost_usd": 0,
+    "trace": [
+      {
+        "step": "1. Accept message",
+        "ms": 1
+      },
+      {
+        "step": "2. Classify intent",
+        "ms": 14
+      },
+      {
+        "step": "3. Retrieve policy",
+        "ms": 10
+      },
+      {
+        "step": "4. Look up order",
+        "ms": 0
+      },
+      {
+        "step": "5. Decide",
+        "ms": 1
+      },
+      {
+        "step": "6. Draft reply",
+        "ms": 0
+      },
+      {
+        "step": "7. Validate",
+        "ms": 8
+      }
+    ]
+  }
+}

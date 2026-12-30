@@ -1,0 +1,356 @@
+{
+  "ticket_id": "TKT-722410A0",
+  "created_at": "2026-12-09T22:01:00.408Z",
+  "review": {
+    "status": "Pending human review",
+    "note": "Draft only. The system never sends messages, refunds, cancels or edits orders. A human must review, edit if needed, and act in the helpdesk.",
+    "system_actions_taken": []
+  },
+  "input": {
+    "message": "I'd like to return the Boxy Fit Tee from FC-1004, it doesn't suit me.",
+    "order_number": null,
+    "prior_contacts": 0,
+    "order_ids_detected": [
+      "FC-1004"
+    ]
+  },
+  "intent": {
+    "intent": "return_request",
+    "confidence": 0.97,
+    "scores": {
+      "product_issue": 0,
+      "delivery_issue": 0,
+      "cancel_order": 0,
+      "exchange_request": 0,
+      "return_request": 3,
+      "refund_status": 0,
+      "payment_cod": 0,
+      "order_status": 0,
+      "policy_question": 0
+    },
+    "secondary": null,
+    "method": "rules",
+    "label": "Return an item"
+  },
+  "risk_flags": [],
+  "warnings": [],
+  "decision": {
+    "action": "answer",
+    "reason": "Delivered 1 day(s) ago, within the 7-day window; Boxy Fit Tee – Bone eligible.",
+    "reason_codes": [
+      "ELIGIBLE"
+    ],
+    "queue": null,
+    "scenario": "return_eligible"
+  },
+  "order_lookup": {
+    "status": "found",
+    "order_id": "FC-1004",
+    "error": null,
+    "message": null,
+    "record": {
+      "order_id": "FC-1004",
+      "scenario": "Prepaid, delivered inside the return window (one non-returnable item)",
+      "customer_first_name": "Ananya",
+      "shipping_city": "Mumbai",
+      "placed_at": "2026-12-03",
+      "payment_method": "prepaid",
+      "payment_status": "paid",
+      "order_total_inr": 1897,
+      "items": [
+        {
+          "sku": "FC-TEE-BXY-BNE-L",
+          "name": "Boxy Fit Tee – Bone",
+          "size": "L",
+          "qty": 1,
+          "price_inr": 1299,
+          "category": "tops",
+          "final_sale": false
+        },
+        {
+          "sku": "FC-INR-BXR-2PK-M",
+          "name": "Everyday Boxers (Pack of 2)",
+          "size": "M",
+          "qty": 1,
+          "price_inr": 499,
+          "category": "innerwear",
+          "final_sale": false
+        }
+      ],
+      "charges": {
+        "shipping_fee_inr": 99,
+        "cod_fee_inr": 0
+      },
+      "fulfillment": {
+        "status": "delivered",
+        "courier": "ShipFast Express",
+        "awb": "SFX7700133517",
+        "shipped_at": "2026-12-05",
+        "courier_edd": "2026-12-09",
+        "delivered_at": "2026-12-09",
+        "delivery_attempts": [
+          {
+            "attempt": 1,
+            "date": "2026-12-09",
+            "result": "delivered",
+            "reason": null
+          }
+        ]
+      },
+      "rto": null,
+      "return": null,
+      "refund": null,
+      "cancellation": null
+    }
+  },
+  "verified_facts": [
+    {
+      "fact": "Placed 3 Dec 2026 · Prepaid · total ₹1,897",
+      "source": "Order FC-1004"
+    },
+    {
+      "fact": "Items: Boxy Fit Tee – Bone (L) ₹1,299; Everyday Boxers (Pack of 2) (M) ₹499 — non-returnable category",
+      "source": "Order FC-1004"
+    },
+    {
+      "fact": "Fulfilment status: delivered · ShipFast Express, AWB SFX7700133517",
+      "source": "Order FC-1004"
+    },
+    {
+      "fact": "Shipped 5 Dec 2026",
+      "source": "Order FC-1004"
+    },
+    {
+      "fact": "Delivered 9 Dec 2026",
+      "source": "Order FC-1004"
+    },
+    {
+      "fact": "1 day(s) since delivery as of 10 Dec 2026",
+      "source": "Computed from order data"
+    }
+  ],
+  "assumptions": [
+    "Windows measured in calendar days from the delivered date (9 Dec 2026) to 10 Dec 2026 = 1 day(s).",
+    "Policy and order windows evaluated as of 2026-12-10."
+  ],
+  "missing_info": [],
+  "policy": {
+    "evidence": [
+      {
+        "id": "RET-01",
+        "title": "Return and exchange window",
+        "page": "Returns, Exchanges & Refunds Policy",
+        "url": "data/policy/pages/returns.md#RET-01",
+        "retrieved_at": "2026-12-10",
+        "excerpt": "Returns and exchanges can be requested within 7 days of delivery. Raise a request from the Orders page of your FitCheck account, or contact support with your order number.",
+        "score": 0.104
+      },
+      {
+        "id": "RET-02",
+        "title": "Condition of returned items",
+        "page": "Returns, Exchanges & Refunds Policy",
+        "url": "data/policy/pages/returns.md#RET-02",
+        "retrieved_at": "2026-12-10",
+        "excerpt": "Items must be unused and unwashed, with original tags attached and in the original packaging.",
+        "score": null
+      },
+      {
+        "id": "RET-05",
+        "title": "Reverse pickup",
+        "page": "Returns, Exchanges & Refunds Policy",
+        "url": "data/policy/pages/returns.md#RET-05",
+        "retrieved_at": "2026-12-10",
+        "excerpt": "Once your return or exchange request is approved, we arrange a free reverse pickup within 2-4 business days.",
+        "score": null
+      },
+      {
+        "id": "RET-06",
+        "title": "Refund timeline for prepaid orders",
+        "page": "Returns, Exchanges & Refunds Policy",
+        "url": "data/policy/pages/returns.md#RET-06",
+        "retrieved_at": "2026-12-10",
+        "excerpt": "After the returned item passes our quality check, the refund is issued to the original payment method. It takes 5-7 business days for the refund to reflect in your account.",
+        "score": null
+      },
+      {
+        "id": "FAQ-03",
+        "title": "Are sale items returnable?",
+        "page": "Help Centre FAQ",
+        "url": "data/policy/pages/faq.md#FAQ-03",
+        "retrieved_at": "2026-12-10",
+        "excerpt": "Yes. Sale items can be returned for a full refund within 7 days of delivery, just like any other item.",
+        "score": 0.105
+      },
+      {
+        "id": "SHP-06",
+        "title": "Return to origin (RTO)",
+        "page": "Shipping & Delivery Policy",
+        "url": "data/policy/pages/shipping.md#SHP-06",
+        "retrieved_at": "2026-12-10",
+        "excerpt": "If all 3 delivery attempts fail, or a COD parcel is refused at the door, the parcel is sent back to our warehouse. This is called Return to Origin (RTO) and is different from a customer return. RTO orders are cancelled automatically once they reach our warehouse. For COD orders no payment was collected, so no refund is due. For prepaid orders, the full order amount is refunded to the original payment method within 5-7 business days of the parcel reaching our warehouse.",
+        "score": 0.068
+      },
+      {
+        "id": "RET-10",
+        "title": "Requests after the window",
+        "page": "Returns, Exchanges & Refunds Policy",
+        "url": "data/policy/pages/returns.md#RET-10",
+        "retrieved_at": "2026-12-10",
+        "excerpt": "Return and exchange requests made after the 7-day window are not eligible.",
+        "score": 0.056
+      }
+    ],
+    "cited": [
+      "RET-01",
+      "RET-02",
+      "RET-05",
+      "RET-06"
+    ],
+    "silent": false,
+    "conflicts": []
+  },
+  "draft": {
+    "text": "Hi Ananya,\n\nNo problem at all, happy to help. Your order FC-1004 was delivered on 9 Dec 2026 [Order FC-1004], so you're within the 7-day window for returns [RET-01]. The Boxy Fit Tee – Bone is eligible, and you can raise the request from the Orders page of your FitCheck account [RET-01]. Please keep the item unused and unwashed, with its original tags and packaging [RET-02]. Once the request is approved, we'll arrange a free reverse pickup within 2-4 business days [RET-05]. After the item passes our quality check, the refund goes to your original payment method and takes 5-7 business days to reflect [RET-06].\n\nWarm regards,\nTeam FitCheck",
+    "customer_text": "Hi Ananya,\n\nNo problem at all, happy to help. Your order FC-1004 was delivered on 9 Dec 2026, so you're within the 7-day window for returns. The Boxy Fit Tee – Bone is eligible, and you can raise the request from the Orders page of your FitCheck account. Please keep the item unused and unwashed, with its original tags and packaging. Once the request is approved, we'll arrange a free reverse pickup within 2-4 business days. After the item passes our quality check, the refund goes to your original payment method and takes 5-7 business days to reflect.\n\nWarm regards,\nTeam FitCheck",
+    "source": "template",
+    "notes": []
+  },
+  "validation": {
+    "status": "passed",
+    "checks": [
+      {
+        "id": "citations",
+        "label": "Citations point to retrieved evidence",
+        "result": "pass",
+        "detail": "4 policy passage(s) cited"
+      },
+      {
+        "id": "policy_claims",
+        "label": "Policy claims match policy text",
+        "result": "pass",
+        "detail": "All durations found in retrieved policy"
+      },
+      {
+        "id": "order_claims",
+        "label": "Order facts match order record",
+        "result": "pass",
+        "detail": "All amounts, dates and references match"
+      },
+      {
+        "id": "no_overpromise",
+        "label": "No promises beyond policy and order data",
+        "result": "pass",
+        "detail": "None found"
+      },
+      {
+        "id": "no_sensitive_request",
+        "label": "Never asks for card number, OTP or password",
+        "result": "pass",
+        "detail": "None found"
+      },
+      {
+        "id": "uncited_policy",
+        "label": "Policy-like statements carry a policy citation",
+        "result": "pass",
+        "detail": "All policy-like sentences cited"
+      },
+      {
+        "id": "decision_consistency",
+        "label": "Draft matches the decision",
+        "result": "pass",
+        "detail": "Draft fits decision \"answer\""
+      },
+      {
+        "id": "length",
+        "label": "Concise (≤ 170 words)",
+        "result": "pass",
+        "detail": "108 words"
+      }
+    ],
+    "claims": [
+      {
+        "text": "7 days",
+        "type": "policy_duration",
+        "sentence": "Your order FC-1004 was delivered on 9 Dec 2026 [Order FC-1004], so you're within the 7-day window for returns [RET-01].",
+        "supported": true,
+        "source": "RET-01"
+      },
+      {
+        "text": "9 dec 2026",
+        "type": "date",
+        "sentence": "Your order FC-1004 was delivered on 9 Dec 2026 [Order FC-1004], so you're within the 7-day window for returns [RET-01].",
+        "supported": true,
+        "source": "Order FC-1004"
+      },
+      {
+        "text": "2-4 business days",
+        "type": "policy_duration",
+        "sentence": "Once the request is approved, we'll arrange a free reverse pickup within 2-4 business days [RET-05].",
+        "supported": true,
+        "source": "RET-05"
+      },
+      {
+        "text": "5-7 business days",
+        "type": "policy_duration",
+        "sentence": "After the item passes our quality check, the refund goes to your original payment method and takes 5-7 business days to reflect [RET-06].",
+        "supported": true,
+        "source": "RET-06"
+      }
+    ],
+    "unsupported_claims": [],
+    "fabricated_policy": [],
+    "overpromises": [],
+    "sensitive_requests": [],
+    "cited_passages": [
+      "RET-01",
+      "RET-02",
+      "RET-05",
+      "RET-06"
+    ],
+    "word_count": 108
+  },
+  "meta": {
+    "agent_version": "1.0.0",
+    "prompt_version": "p1",
+    "mode": "rules (offline, deterministic)",
+    "retrieval": "hybrid",
+    "as_of": "2026-12-10",
+    "latency_ms": 75,
+    "llm_calls": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "cost_usd": 0,
+    "trace": [
+      {
+        "step": "1. Accept message",
+        "ms": 1
+      },
+      {
+        "step": "2. Classify intent",
+        "ms": 12
+      },
+      {
+        "step": "3. Retrieve policy",
+        "ms": 9
+      },
+      {
+        "step": "4. Look up order",
+        "ms": 1
+      },
+      {
+        "step": "5. Decide",
+        "ms": 2
+      },
+      {
+        "step": "6. Draft reply",
+        "ms": 0
+      },
+      {
+        "step": "7. Validate",
+        "ms": 11
+      }
+    ]
+  }
+}

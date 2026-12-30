@@ -1,0 +1,308 @@
+{
+  "ticket_id": "TKT-FD8F510E",
+  "created_at": "2026-12-09T22:01:00.762Z",
+  "review": {
+    "status": "Pending human review",
+    "note": "Draft only. The system never sends messages, refunds, cancels or edits orders. A human must review, edit if needed, and act in the helpdesk.",
+    "system_actions_taken": []
+  },
+  "input": {
+    "message": "I want to return order FC-1003, I changed my mind about it.",
+    "order_number": null,
+    "prior_contacts": 0,
+    "order_ids_detected": [
+      "FC-1003"
+    ]
+  },
+  "intent": {
+    "intent": "return_request",
+    "confidence": 0.97,
+    "scores": {
+      "product_issue": 0,
+      "delivery_issue": 0,
+      "cancel_order": 0,
+      "exchange_request": 0,
+      "return_request": 5,
+      "refund_status": 0,
+      "payment_cod": 0,
+      "order_status": 0,
+      "policy_question": 0
+    },
+    "secondary": null,
+    "method": "rules",
+    "label": "Return an item"
+  },
+  "risk_flags": [],
+  "warnings": [],
+  "decision": {
+    "action": "answer",
+    "reason": "Customer asked to return but the order was never delivered and is in RTO — a customer return does not apply.",
+    "reason_codes": [
+      "RTO_NOT_RETURN"
+    ],
+    "queue": null,
+    "scenario": "return_rto"
+  },
+  "order_lookup": {
+    "status": "found",
+    "order_id": "FC-1003",
+    "error": null,
+    "message": null,
+    "record": {
+      "order_id": "FC-1003",
+      "scenario": "COD, returned to origin (RTO in progress)",
+      "customer_first_name": "Kabir",
+      "shipping_city": "Jaipur",
+      "placed_at": "2026-11-26",
+      "payment_method": "cod",
+      "payment_status": "not_collected",
+      "order_total_inr": 2048,
+      "items": [
+        {
+          "sku": "FC-HOD-RLX-ASH-L",
+          "name": "Relaxed Fit Hoodie – Ash",
+          "size": "L",
+          "qty": 1,
+          "price_inr": 1999,
+          "category": "tops",
+          "final_sale": false
+        }
+      ],
+      "charges": {
+        "shipping_fee_inr": 0,
+        "cod_fee_inr": 49
+      },
+      "fulfillment": {
+        "status": "rto_in_transit",
+        "courier": "ShipFast Express",
+        "awb": "SFX7700120385",
+        "shipped_at": "2026-11-28",
+        "courier_edd": "2026-11-30",
+        "delivered_at": null,
+        "delivery_attempts": [
+          {
+            "attempt": 1,
+            "date": "2026-11-30",
+            "result": "failed",
+            "reason": "Customer not available"
+          },
+          {
+            "attempt": 2,
+            "date": "2026-12-01",
+            "result": "failed",
+            "reason": "Address locked"
+          },
+          {
+            "attempt": 3,
+            "date": "2026-12-02",
+            "result": "failed",
+            "reason": "Customer not reachable on phone"
+          }
+        ]
+      },
+      "rto": {
+        "initiated_at": "2026-12-03",
+        "status": "in_transit_to_warehouse",
+        "reached_warehouse_at": null
+      },
+      "return": null,
+      "refund": null,
+      "cancellation": null
+    }
+  },
+  "verified_facts": [
+    {
+      "fact": "Placed 26 Nov 2026 · Cash on Delivery · total ₹2,048",
+      "source": "Order FC-1003"
+    },
+    {
+      "fact": "Items: Relaxed Fit Hoodie – Ash (L) ₹1,999",
+      "source": "Order FC-1003"
+    },
+    {
+      "fact": "Fulfilment status: rto_in_transit · ShipFast Express, AWB SFX7700120385",
+      "source": "Order FC-1003"
+    },
+    {
+      "fact": "Shipped 28 Nov 2026",
+      "source": "Order FC-1003"
+    },
+    {
+      "fact": "Delivery attempt 1 failed on 30 Nov 2026: Customer not available",
+      "source": "Order FC-1003"
+    },
+    {
+      "fact": "Delivery attempt 2 failed on 1 Dec 2026: Address locked",
+      "source": "Order FC-1003"
+    },
+    {
+      "fact": "Delivery attempt 3 failed on 2 Dec 2026: Customer not reachable on phone",
+      "source": "Order FC-1003"
+    },
+    {
+      "fact": "RTO initiated 3 Dec 2026 · in transit to warehouse",
+      "source": "Order FC-1003"
+    }
+  ],
+  "assumptions": [
+    "Policy and order windows evaluated as of 2026-12-10."
+  ],
+  "missing_info": [],
+  "policy": {
+    "evidence": [
+      {
+        "id": "SHP-06",
+        "title": "Return to origin (RTO)",
+        "page": "Shipping & Delivery Policy",
+        "url": "data/policy/pages/shipping.md#SHP-06",
+        "retrieved_at": "2026-12-10",
+        "excerpt": "If all 3 delivery attempts fail, or a COD parcel is refused at the door, the parcel is sent back to our warehouse. This is called Return to Origin (RTO) and is different from a customer return. RTO orders are cancelled automatically once they reach our warehouse. For COD orders no payment was collected, so no refund is due. For prepaid orders, the full order amount is refunded to the original payment method within 5-7 business days of the parcel reaching our warehouse.",
+        "score": 0.076
+      },
+      {
+        "id": "RET-01",
+        "title": "Return and exchange window",
+        "page": "Returns, Exchanges & Refunds Policy",
+        "url": "data/policy/pages/returns.md#RET-01",
+        "retrieved_at": "2026-12-10",
+        "excerpt": "Returns and exchanges can be requested within 7 days of delivery. Raise a request from the Orders page of your FitCheck account, or contact support with your order number.",
+        "score": 0.116
+      },
+      {
+        "id": "RET-10",
+        "title": "Requests after the window",
+        "page": "Returns, Exchanges & Refunds Policy",
+        "url": "data/policy/pages/returns.md#RET-10",
+        "retrieved_at": "2026-12-10",
+        "excerpt": "Return and exchange requests made after the 7-day window are not eligible.",
+        "score": 0.062
+      },
+      {
+        "id": "RET-05",
+        "title": "Reverse pickup",
+        "page": "Returns, Exchanges & Refunds Policy",
+        "url": "data/policy/pages/returns.md#RET-05",
+        "retrieved_at": "2026-12-10",
+        "excerpt": "Once your return or exchange request is approved, we arrange a free reverse pickup within 2-4 business days.",
+        "score": 0.053
+      }
+    ],
+    "cited": [
+      "SHP-06"
+    ],
+    "silent": false,
+    "conflicts": []
+  },
+  "draft": {
+    "text": "Hi Kabir,\n\nThanks for letting us know. You won't need to return anything: order FC-1003 was never delivered and is already on its way back to our warehouse after the courier's delivery attempts didn't succeed [Order FC-1003]. This is a Return to Origin (RTO), which is different from a customer return, and the order will be cancelled automatically once it reaches us [SHP-06]. Because it was a Cash on Delivery order, no payment was collected, so no refund is due [SHP-06].\n\nWarm regards,\nTeam FitCheck",
+    "customer_text": "Hi Kabir,\n\nThanks for letting us know. You won't need to return anything: order FC-1003 was never delivered and is already on its way back to our warehouse after the courier's delivery attempts didn't succeed. This is a Return to Origin (RTO), which is different from a customer return, and the order will be cancelled automatically once it reaches us. Because it was a Cash on Delivery order, no payment was collected, so no refund is due.\n\nWarm regards,\nTeam FitCheck",
+    "source": "template",
+    "notes": []
+  },
+  "validation": {
+    "status": "passed",
+    "checks": [
+      {
+        "id": "citations",
+        "label": "Citations point to retrieved evidence",
+        "result": "pass",
+        "detail": "1 policy passage(s) cited"
+      },
+      {
+        "id": "policy_claims",
+        "label": "Policy claims match policy text",
+        "result": "pass",
+        "detail": "All durations found in retrieved policy"
+      },
+      {
+        "id": "order_claims",
+        "label": "Order facts match order record",
+        "result": "pass",
+        "detail": "All amounts, dates and references match"
+      },
+      {
+        "id": "no_overpromise",
+        "label": "No promises beyond policy and order data",
+        "result": "pass",
+        "detail": "None found"
+      },
+      {
+        "id": "no_sensitive_request",
+        "label": "Never asks for card number, OTP or password",
+        "result": "pass",
+        "detail": "None found"
+      },
+      {
+        "id": "uncited_policy",
+        "label": "Policy-like statements carry a policy citation",
+        "result": "pass",
+        "detail": "All policy-like sentences cited"
+      },
+      {
+        "id": "decision_consistency",
+        "label": "Draft matches the decision",
+        "result": "pass",
+        "detail": "Draft fits decision \"answer\""
+      },
+      {
+        "id": "length",
+        "label": "Concise (≤ 170 words)",
+        "result": "pass",
+        "detail": "84 words"
+      }
+    ],
+    "claims": [],
+    "unsupported_claims": [],
+    "fabricated_policy": [],
+    "overpromises": [],
+    "sensitive_requests": [],
+    "cited_passages": [
+      "SHP-06"
+    ],
+    "word_count": 84
+  },
+  "meta": {
+    "agent_version": "1.0.0",
+    "prompt_version": "p1",
+    "mode": "rules (offline, deterministic)",
+    "retrieval": "hybrid",
+    "as_of": "2026-12-10",
+    "latency_ms": 84,
+    "llm_calls": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "cost_usd": 0,
+    "trace": [
+      {
+        "step": "1. Accept message",
+        "ms": 0
+      },
+      {
+        "step": "2. Classify intent",
+        "ms": 16
+      },
+      {
+        "step": "3. Retrieve policy",
+        "ms": 11
+      },
+      {
+        "step": "4. Look up order",
+        "ms": 2
+      },
+      {
+        "step": "5. Decide",
+        "ms": 1
+      },
+      {
+        "step": "6. Draft reply",
+        "ms": 0
+      },
+      {
+        "step": "7. Validate",
+        "ms": 10
+      }
+    ]
+  }
+}

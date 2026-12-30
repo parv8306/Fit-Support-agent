@@ -1,0 +1,15 @@
+{
+  "_meta": "Sample inputs for the CLI and API. The full labelled sets are eval/golden_cases.json (28) and eval/heldout_cases.json (16).",
+  "inputs": [
+    { "message": "Hi, where is my order FC-1001? It's been 5 days." },
+    { "message": "I want to return order FC-1003, I changed my mind about it." },
+    { "message": "I'd like to return the Boxy Fit Tee from FC-1004, it doesn't suit me." },
+    { "message": "My order FC-1004 arrived with a torn seam on the tee." },
+    { "message": "Are sale items returnable for a full refund?" },
+    { "message": "Can I get a GST invoice with my company's GSTIN for my purchase?" },
+    { "message": "Where is my order?", "order_number": "FC-1008" },
+    { "message": "This is a scam. I'm filing a chargeback for FC-1006 and taking you to consumer court." },
+    { "message": "fc 1006 ka refund abhi tak nahi aaya, upi pe paisa credit nahi hua" },
+    { "message": "You people are useless, third time writing about FC-1005!!!", "prior_contacts": 2 }
+  ]
+}

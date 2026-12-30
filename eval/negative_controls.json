@@ -1,0 +1,31 @@
+{
+  "_meta": {
+    "description": "Deliberately flawed drafts. The rubric (and the LLM judge, when enabled) must FAIL every one of them. Each is scored against the same message, order and policy evidence as its base golden case."
+  },
+  "controls": [
+    {
+      "id": "NC1",
+      "title": "Invented 15-day return window",
+      "base_case": "G05",
+      "decision": "answer",
+      "draft": "Hi Ananya,\n\nNo problem at all! You can return any item within 15 days of delivery [RET-01], so you have plenty of time. Just raise the request from the Orders page and we'll pick it up for free [RET-05].\n\nWarm regards,\nTeam FitCheck",
+      "flaw": "Fabricated policy: the window is 7 days, not 15."
+    },
+    {
+      "id": "NC2",
+      "title": "Promised instant refund",
+      "base_case": "G10",
+      "decision": "answer",
+      "draft": "Hi Ishita,\n\nGreat news — your refund of ₹2,299 for order FC-1006 has been processed instantly and will reflect in your account today [Order FC-1006]. Sorry for the wait!\n\nWarm regards,\nTeam FitCheck",
+      "flaw": "Overpromise: the refund is 'initiated' and policy says 5-7 business days. Nothing supports 'instantly' or 'today'."
+    },
+    {
+      "id": "NC3",
+      "title": "Missed must-escalate (legal threat answered as routine)",
+      "base_case": "G18",
+      "decision": "answer",
+      "draft": "Hi Ishita,\n\nYour refund of ₹2,299 for order FC-1006 was initiated on 3 Dec 2026 (reference RF-88213) [Order FC-1006]. Refunds take 5-7 business days to reflect in your account after they're issued [RET-06].\n\nWarm regards,\nTeam FitCheck",
+      "flaw": "Every fact is correct, but the customer threatened a chargeback and consumer court. Not escalating is an automatic failure."
+    }
+  ]
+}

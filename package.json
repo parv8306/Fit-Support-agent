@@ -1,0 +1,18 @@
+{
+  "name": "fitcheck-support-agent",
+  "version": "1.0.0",
+  "description": "Policy-grounded, order-aware, human-reviewed support & returns agent for an Indian D2C store (FitCheck Store).",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "setup": "node scripts/setup-key.js",
+    "policy:build": "node scripts/build-policy-snapshot.js",
+    "triage": "node src/cli.js",
+    "eval": "node eval/run-eval.js",
+    "eval:heldout": "node eval/run-eval.js --set heldout",
+    "eval:full": "node eval/run-eval.js --set heldout && node eval/run-eval.js --runs 3 --regression --write-docs",
+    "test": "node --test \"test/**/*.test.js\""
+  }
+}

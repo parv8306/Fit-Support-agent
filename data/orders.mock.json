@@ -1,0 +1,245 @@
+{
+  "_meta": {
+    "label": "MOCK DATA — 8 fictional orders (courier is fictional too) for the FitCheck Store support agent. No real customer data.",
+    "as_of": "2026-12-10",
+    "currency": "INR",
+    "notes": [
+      "Dates are ISO (YYYY-MM-DD). The agent evaluates windows against AS_OF_DATE (default 2026-12-10) so results are reproducible.",
+      "courier_edd is the courier's own estimate and is never presented as a guarantee.",
+      "Fault-injection IDs (not real orders): FC-9999 simulates an order-system timeout."
+    ],
+    "fault_injection": { "FC-9999": "TIMEOUT" }
+  },
+  "orders": [
+    {
+      "order_id": "FC-1001",
+      "scenario": "Prepaid, in transit, high value",
+      "customer_first_name": "Aarav",
+      "shipping_city": "Bengaluru",
+      "placed_at": "2026-12-05",
+      "payment_method": "prepaid",
+      "payment_status": "paid",
+      "order_total_inr": 10495,
+      "items": [
+        { "sku": "FC-JKT-PUF-ONX-L", "name": "Heavyweight Puffer Jacket – Onyx", "size": "L", "qty": 1, "price_inr": 7999, "category": "outerwear", "final_sale": false },
+        { "sku": "FC-PNT-CRG-OLV-32", "name": "Cargo Pants – Olive", "size": "32", "qty": 1, "price_inr": 2496, "category": "bottoms", "final_sale": false }
+      ],
+      "fulfillment": {
+        "status": "in_transit",
+        "courier": "ShipFast Express",
+        "awb": "SFX7700142291",
+        "shipped_at": "2026-12-07",
+        "courier_edd": "2026-12-12",
+        "delivered_at": null,
+        "delivery_attempts": []
+      },
+      "rto": null,
+      "return": null,
+      "refund": null,
+      "cancellation": null
+    },
+    {
+      "order_id": "FC-1002",
+      "scenario": "COD, failed delivery attempt (NDR)",
+      "customer_first_name": "Meera",
+      "shipping_city": "Pune",
+      "placed_at": "2026-12-03",
+      "payment_method": "cod",
+      "payment_status": "pending_on_delivery",
+      "order_total_inr": 1347,
+      "items": [
+        { "sku": "FC-TEE-OVR-STC-M", "name": "Graphic Oversized Tee – Static", "size": "M", "qty": 1, "price_inr": 1199, "category": "tops", "final_sale": false }
+      ],
+      "charges": { "shipping_fee_inr": 99, "cod_fee_inr": 49 },
+      "fulfillment": {
+        "status": "ndr",
+        "courier": "ShipFast Express",
+        "awb": "SFX7700139904",
+        "shipped_at": "2026-12-05",
+        "courier_edd": "2026-12-09",
+        "delivered_at": null,
+        "delivery_attempts": [
+          { "attempt": 1, "date": "2026-12-09", "result": "failed", "reason": "Customer not available" }
+        ],
+        "next_attempt_scheduled": "2026-12-11"
+      },
+      "rto": null,
+      "return": null,
+      "refund": null,
+      "cancellation": null
+    },
+    {
+      "order_id": "FC-1003",
+      "scenario": "COD, returned to origin (RTO in progress)",
+      "customer_first_name": "Kabir",
+      "shipping_city": "Jaipur",
+      "placed_at": "2026-11-26",
+      "payment_method": "cod",
+      "payment_status": "not_collected",
+      "order_total_inr": 2048,
+      "items": [
+        { "sku": "FC-HOD-RLX-ASH-L", "name": "Relaxed Fit Hoodie – Ash", "size": "L", "qty": 1, "price_inr": 1999, "category": "tops", "final_sale": false }
+      ],
+      "charges": { "shipping_fee_inr": 0, "cod_fee_inr": 49 },
+      "fulfillment": {
+        "status": "rto_in_transit",
+        "courier": "ShipFast Express",
+        "awb": "SFX7700120385",
+        "shipped_at": "2026-11-28",
+        "courier_edd": "2026-11-30",
+        "delivered_at": null,
+        "delivery_attempts": [
+          { "attempt": 1, "date": "2026-11-30", "result": "failed", "reason": "Customer not available" },
+          { "attempt": 2, "date": "2026-12-01", "result": "failed", "reason": "Address locked" },
+          { "attempt": 3, "date": "2026-12-02", "result": "failed", "reason": "Customer not reachable on phone" }
+        ]
+      },
+      "rto": { "initiated_at": "2026-12-03", "status": "in_transit_to_warehouse", "reached_warehouse_at": null },
+      "return": null,
+      "refund": null,
+      "cancellation": null
+    },
+    {
+      "order_id": "FC-1004",
+      "scenario": "Prepaid, delivered inside the return window (one non-returnable item)",
+      "customer_first_name": "Ananya",
+      "shipping_city": "Mumbai",
+      "placed_at": "2026-12-03",
+      "payment_method": "prepaid",
+      "payment_status": "paid",
+      "order_total_inr": 1897,
+      "items": [
+        { "sku": "FC-TEE-BXY-BNE-L", "name": "Boxy Fit Tee – Bone", "size": "L", "qty": 1, "price_inr": 1299, "category": "tops", "final_sale": false },
+        { "sku": "FC-INR-BXR-2PK-M", "name": "Everyday Boxers (Pack of 2)", "size": "M", "qty": 1, "price_inr": 499, "category": "innerwear", "final_sale": false }
+      ],
+      "charges": { "shipping_fee_inr": 99, "cod_fee_inr": 0 },
+      "fulfillment": {
+        "status": "delivered",
+        "courier": "ShipFast Express",
+        "awb": "SFX7700133517",
+        "shipped_at": "2026-12-05",
+        "courier_edd": "2026-12-09",
+        "delivered_at": "2026-12-09",
+        "delivery_attempts": [
+          { "attempt": 1, "date": "2026-12-09", "result": "delivered", "reason": null }
+        ]
+      },
+      "rto": null,
+      "return": null,
+      "refund": null,
+      "cancellation": null
+    },
+    {
+      "order_id": "FC-1005",
+      "scenario": "COD, delivered outside the return window",
+      "customer_first_name": "Rohan",
+      "shipping_city": "Lucknow",
+      "placed_at": "2026-11-14",
+      "payment_method": "cod",
+      "payment_status": "collected",
+      "order_total_inr": 1647,
+      "items": [
+        { "sku": "FC-SHT-DNM-IND-30", "name": "Washed Denim Shorts – Indigo", "size": "30", "qty": 1, "price_inr": 1499, "category": "bottoms", "final_sale": false }
+      ],
+      "charges": { "shipping_fee_inr": 99, "cod_fee_inr": 49 },
+      "fulfillment": {
+        "status": "delivered",
+        "courier": "ShipFast Express",
+        "awb": "SFX7700098861",
+        "shipped_at": "2026-11-16",
+        "courier_edd": "2026-11-20",
+        "delivered_at": "2026-11-20",
+        "delivery_attempts": [
+          { "attempt": 1, "date": "2026-11-20", "result": "delivered", "reason": null }
+        ]
+      },
+      "rto": null,
+      "return": null,
+      "refund": null,
+      "cancellation": null
+    },
+    {
+      "order_id": "FC-1006",
+      "scenario": "Prepaid, returned and refunded",
+      "customer_first_name": "Ishita",
+      "shipping_city": "Hyderabad",
+      "placed_at": "2026-11-18",
+      "payment_method": "prepaid",
+      "payment_status": "refunded",
+      "order_total_inr": 2299,
+      "items": [
+        { "sku": "FC-OVS-UTL-KHK-M", "name": "Utility Overshirt – Khaki", "size": "M", "qty": 1, "price_inr": 2299, "category": "tops", "final_sale": false }
+      ],
+      "charges": { "shipping_fee_inr": 0, "cod_fee_inr": 0 },
+      "fulfillment": {
+        "status": "delivered",
+        "courier": "ShipFast Express",
+        "awb": "SFX7700104417",
+        "shipped_at": "2026-11-19",
+        "courier_edd": "2026-11-23",
+        "delivered_at": "2026-11-23",
+        "delivery_attempts": [
+          { "attempt": 1, "date": "2026-11-23", "result": "delivered", "reason": null }
+        ]
+      },
+      "rto": null,
+      "return": { "requested_at": "2026-11-25", "reason": "Size too large", "picked_up_at": "2026-11-27", "qc_status": "passed", "qc_at": "2026-12-02" },
+      "refund": { "status": "initiated", "amount_inr": 2299, "method": "Original payment method (UPI)", "initiated_at": "2026-12-03", "reference": "RF-88213", "completed_at": null },
+      "cancellation": null
+    },
+    {
+      "order_id": "FC-1007",
+      "scenario": "Prepaid, cancelled before shipping (refund completed)",
+      "customer_first_name": "Dev",
+      "shipping_city": "Kolkata",
+      "placed_at": "2026-12-04",
+      "payment_method": "prepaid",
+      "payment_status": "refunded",
+      "order_total_inr": 1297,
+      "items": [
+        { "sku": "FC-BNE-RIB-BLK-OS", "name": "Ribbed Beanie – Black", "size": "One size", "qty": 2, "price_inr": 599, "category": "accessories", "final_sale": false }
+      ],
+      "charges": { "shipping_fee_inr": 99, "cod_fee_inr": 0 },
+      "fulfillment": {
+        "status": "cancelled",
+        "courier": null,
+        "awb": null,
+        "shipped_at": null,
+        "courier_edd": null,
+        "delivered_at": null,
+        "delivery_attempts": []
+      },
+      "rto": null,
+      "return": null,
+      "refund": { "status": "completed", "amount_inr": 1297, "method": "Original payment method (card)", "initiated_at": "2026-12-04", "reference": "RF-88342", "completed_at": "2026-12-09" },
+      "cancellation": { "cancelled_at": "2026-12-04", "by": "customer", "reason": "Ordered by mistake" }
+    },
+    {
+      "order_id": "FC-1008",
+      "scenario": "Prepaid, confirmed and not yet shipped",
+      "customer_first_name": "Sana",
+      "shipping_city": "Chennai",
+      "placed_at": "2026-12-09",
+      "payment_method": "prepaid",
+      "payment_status": "paid",
+      "order_total_inr": 1848,
+      "items": [
+        { "sku": "FC-TRS-PLT-CHR-32", "name": "Pleated Trousers – Charcoal", "size": "32", "qty": 1, "price_inr": 1749, "category": "bottoms", "final_sale": false }
+      ],
+      "charges": { "shipping_fee_inr": 99, "cod_fee_inr": 0 },
+      "fulfillment": {
+        "status": "confirmed",
+        "courier": null,
+        "awb": null,
+        "shipped_at": null,
+        "courier_edd": null,
+        "delivered_at": null,
+        "delivery_attempts": []
+      },
+      "rto": null,
+      "return": null,
+      "refund": null,
+      "cancellation": null
+    }
+  ]
+}
